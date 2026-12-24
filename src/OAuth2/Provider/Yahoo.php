@@ -92,7 +92,7 @@ class Yahoo extends \SocialConnect\OAuth2\AbstractProvider
         $result = $response['profile'];
 
         if (isset($result['image'])) {
-            $result->image = $result['image']['imageUrl'];
+            $result['image'] = $result['image']['imageUrl'];
         }
 
         if (isset($result['emails'])) {
@@ -103,7 +103,7 @@ class Yahoo extends \SocialConnect\OAuth2\AbstractProvider
 
         if (isset($result['ims'])) {
             $username = reset($result['ims']);
-            $result->username = $username['handle'];
+            $result['username'] = $username['handle'];
         }
 
         if (isset($result['birthdate'])) {
@@ -112,7 +112,7 @@ class Yahoo extends \SocialConnect\OAuth2\AbstractProvider
 
         $hydrator = new ArrayHydrator([
             'guid'       => 'id',
-            'image'      => 'picture',
+            'image'      => 'pictureURL',
             'email'      => 'email',
             'givenName'  => 'firstname',
             'familyName' => 'lastname',

@@ -71,6 +71,27 @@ class YahooTest extends AbstractProviderTestCase
         parent::assertSame($expected, $result->getGender());
     }
 
+    public function testGetIdentityWithImageAndIms(): void
+    {
+        $httpClient = $this->mockClientResponse(
+            json_encode([
+                'profile' => [
+                    'guid' => '12345',
+                    'image' => ['imageUrl' => 'https://example.com/avatar.png'],
+                    'ims' => [['handle' => 'johndoe', 'type' => 'YAHOO']],
+                ],
+            ])
+        );
+
+        $result = $this->getProvider($httpClient)->getIdentity(
+            new AccessToken(['access_token' => '123456789', 'xoauth_yahoo_guid' => '12345'])
+        );
+
+        parent::assertInstanceOf(User::class, $result);
+        parent::assertSame('https://example.com/avatar.png', $result->pictureURL);
+        parent::assertSame('johndoe', $result->username);
+    }
+
     /**
      * {@inheritDoc}
      */

@@ -21,10 +21,10 @@ socialconnect/jwx
 
 ## Installation
 
-This package is a part of `socialconnect/auth`, you can install it via composer:
+You can install this package via composer:
 
 ```sh
-$ composer require socialconnect/auth:^4.0
+$ composer require socialconnect/openid-connect:^4.0
 ```
 
 ## Validation of ID token

@@ -13,10 +13,10 @@ allow developers to easily create OAuth2 clients.
 
 ## Installation
 
-This package is a part of `socialconnect/auth`, you can install it via composer:
+You can install this package via composer:
 
 ```sh
-$ composer require socialconnect/auth:^4.0
+$ composer require socialconnect/oauth2:^4.0
 ```
 
 ## Supported providers

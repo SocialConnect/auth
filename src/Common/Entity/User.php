@@ -24,6 +24,16 @@ class User extends \stdClass
     const GENDER_UNKNOWN = 'unknown';
 
     /**
+     * Values accepted by setGender()
+     */
+    const VALID_GENDERS = [
+        self::GENDER_MALE,
+        self::GENDER_FEMALE,
+        self::GENDER_OTHER,
+        self::GENDER_UNKNOWN,
+    ];
+
+    /**
      * @var string
      */
     public $id;
@@ -110,13 +120,8 @@ class User extends \stdClass
             trigger_error('the constant SEX_FEMALE is deprecated. use GENDER_FEMALE instead', E_USER_DEPRECATED);
             $gender = self::GENDER_FEMALE;
         }
-            
-        $genders = [
-            self::GENDER_OTHER,
-            self::GENDER_MALE,
-            self::GENDER_FEMALE,
-        ];
-        if (! in_array($gender, $genders)) {
+
+        if (!in_array($gender, self::VALID_GENDERS, true)) {
             throw new \InvalidArgumentException('Argument $gender is not valid');
         }
 

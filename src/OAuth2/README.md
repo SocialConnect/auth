@@ -33,6 +33,7 @@ OAuth2 client implementation for `socialconnect/auth` project.
 | LinkedIn                        |              |
 | Yahoo!                          |              |
 | Wordpress                       |              |
+| Twitter                         | 2            |
 
 ### License
 

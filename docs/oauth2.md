@@ -46,3 +46,4 @@ Library has built in support for the following providers:
 | LinkedIn                        |              |
 | Yahoo!                          |              |
 | Wordpress                       |              |
+| [Twitter](/providers.html#twitter) | 2            |

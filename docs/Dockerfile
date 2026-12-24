@@ -1,9 +1,9 @@
-FROM ruby:2.6.3 as builder
+FROM ruby:4.0 AS builder
 
 WORKDIR /usr/share/build
 COPY . .
 
-RUN gem install bundler -v '2.0.2'
+RUN gem install bundler -v '4.1.0'
 RUN apt update && apt install -y --no-install-recommends git;
 RUN bundle install
 RUN JEKYLL_ENV=production bundle exec jekyll build

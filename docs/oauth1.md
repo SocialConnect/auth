@@ -28,4 +28,3 @@ Library has built in support for the following providers:
 | Atlassian                       |              |
 | Trello                          |              |
 | Tumblr                          |              |
-| [Twitter](#twitter)             |              |

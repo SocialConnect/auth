@@ -13,7 +13,6 @@ search_enabled: true
 
 plugins:
   - jekyll-feed
-  - jekyll-analytics
   - jekyll-sitemap
   - jekyll-seo-tag
   - jekyll-last-modified-at
@@ -26,8 +25,3 @@ aux_links:
     - "https://sc.lowl.io/"
   "Source Code on GitHub":
     - "https://github.com/socialconnect/auth"
-
-jekyll_analytics:
-  GoogleAnalytics:
-    id: UA-20503308-12
-    anonymizeIp: false

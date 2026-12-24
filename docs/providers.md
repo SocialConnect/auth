@@ -15,7 +15,6 @@ The table below lists the social networks currently supported. Check the
 | Atlassian                       | OAuth1           |              |
 | Trello                          | OAuth1           |              |
 | Tumblr                          | OAuth1           |              |
-| [Twitter](#twitter)             | OAuth1           |              |
 | Amazon                          | OAuth2           |              |
 | [Facebook](#facebook)           | OAuth2           | 3.3          |
 | Vk (ВКонтакте)                  | OAuth2           | 5.100        |
@@ -37,6 +36,7 @@ The table below lists the social networks currently supported. Check the
 | LinkedIn                        | OAuth2           |              |
 | Yahoo!                          | OAuth2           |              |
 | Wordpress                       | OAuth2           |              |
+| [Twitter](#twitter)             | OAuth2           | 2            |
 | Google                          | OpenIDConnect    |              |
 | Keycloak                        | OpenIDConnect    |              |
 
@@ -83,9 +83,9 @@ Steam is a video game digital distribution platform developed by Valve Corporati
 ### Twitter
 
 | Site                      | ? |
-| Protocol                  | OAuth1 |
-| Create App                | [https://developer.twitter.com/en/apps](https://developer.twitter.com/en/apps) |
-| Documentation             | [https://steamcommunity.com/dev](https://steamcommunity.com/dev) |
+| Protocol                  | OAuth2 |
+| Create App                | [https://developer.x.com/en/apps](https://developer.x.com/en/apps) |
+| Documentation             | [https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code](https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code) |
 
 ### Facebook
 

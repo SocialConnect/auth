@@ -34,7 +34,6 @@ Library has built in support for the following providers:
 | Adapter Unique Name             | API Version  |
 |---------------------------------|--------------|
 | Google                          |              |
-| PixelIn                         |              |
 | Apple                           |              |
 | AzureAD                         |              |
 | Keycloak                        |              |

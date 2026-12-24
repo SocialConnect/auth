@@ -43,10 +43,7 @@ abstract class AbstractProviderTestCase extends AbstractTestCase
     protected function getProvider(?ClientInterface $httpClient = null, ?SessionInterface $session = null)
     {
         if (!$session) {
-            $session = $this->getMockBuilder(\SocialConnect\Provider\Session\Session::class)
-                ->disableOriginalConstructor()
-                ->disableProxyingToOriginalMethods()
-                ->getMock();
+            $session = self::createStub(\SocialConnect\Provider\Session\Session::class);
         }
 
         $className = $this->getProviderClassName();
@@ -67,17 +64,11 @@ abstract class AbstractProviderTestCase extends AbstractTestCase
     protected function getAbstractProviderMock(?ClientInterface $httpClient = null, ?SessionInterface $session = null)
     {
         if (!$httpClient) {
-            $httpClient = $this->getMockBuilder(ClientInterface::class)
-                ->disableOriginalConstructor()
-                ->disableProxyingToOriginalMethods()
-                ->getMock();
+            $httpClient = self::createStub(ClientInterface::class);
         }
 
         if (!$session) {
-            $session = $this->getMockBuilder(\SocialConnect\Provider\Session\Session::class)
-                ->disableOriginalConstructor()
-                ->disableProxyingToOriginalMethods()
-                ->getMock();
+            $session = self::createStub(\SocialConnect\Provider\Session\Session::class);
         }
 
         return new ProviderMock(

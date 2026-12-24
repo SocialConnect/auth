@@ -39,16 +39,13 @@ class AppleTest extends AbstractProviderTestCase
 
     public function testGetIdentitySuccess()
     {
-        $mockedHttpClient = $this->getMockBuilder(ClientInterface::class)
-            ->getMock();
+        $mockedHttpClient = self::createStub(ClientInterface::class);
 
         $accessToken = $this->getMockBuilder(\SocialConnect\OpenIDConnect\AccessToken::class)
             ->disableOriginalConstructor()
             ->getMock();
 
-        $jwtToken = $this->getMockBuilder(JWT::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $jwtToken = self::createStub(JWT::class);
 
         $accessToken->expects($this->once())
             ->method('getJwt')

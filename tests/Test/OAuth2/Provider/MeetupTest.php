@@ -6,12 +6,14 @@
 
 namespace Test\OAuth2\Provider;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Http\Message\ResponseInterface;
 use SocialConnect\OAuth2\AccessToken;
 use SocialConnect\OAuth2\Provider\Meetup;
 use SocialConnect\Provider\Exception\InvalidAccessToken;
 use SocialConnect\Provider\Session\SessionInterface;
 
+#[CoversClass(Meetup::class)]
 class MeetupTest extends AbstractProviderTestCase
 {
     /**
@@ -22,7 +24,6 @@ class MeetupTest extends AbstractProviderTestCase
         return \SocialConnect\OAuth2\Provider\Meetup::class;
     }
 
-    /** @covers \SocialConnect\OAuth2\Provider\Meetup::parseToken */
     public function testParsingToken()
     {
         $expires = time() + 200;
@@ -34,7 +35,7 @@ class MeetupTest extends AbstractProviderTestCase
 
         $meetup = new Meetup(
             $this->getHttpStackMock(),
-            self::createMock(SessionInterface::class),
+            self::createStub(SessionInterface::class),
             $this->getProviderConfiguration()
         );
 
@@ -46,16 +47,13 @@ class MeetupTest extends AbstractProviderTestCase
         $this->assertSame('bar', $this->getClassProperty('uid', $token));
     }
 
-    /**
-     * @covers \SocialConnect\OAuth2\Provider\Meetup::parseToken
-     */
     public function testParsingTokenFailsWithInvalidBody()
     {
         $this->expectException(InvalidAccessToken::class);
 
         $meetup = new Meetup(
             $this->getHttpStackMock(),
-            self::createMock(SessionInterface::class),
+            self::createStub(SessionInterface::class),
             $this->getProviderConfiguration()
         );
 

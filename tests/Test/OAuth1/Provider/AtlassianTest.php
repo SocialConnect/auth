@@ -37,7 +37,7 @@ class AtlassianTest extends AbstractProviderTestCase
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        $session = $this->getMockBuilder(SessionInterface::class)->getMock();
+        $session = self::createStub(SessionInterface::class);
 
         $configuration = $this->getProviderConfiguration();
         unset($configuration['baseUri']);
@@ -47,7 +47,7 @@ class AtlassianTest extends AbstractProviderTestCase
 
     public function testConstructorHandlesBaseUriWithTrailingSlash()
     {
-        $session = $this->getMockBuilder(SessionInterface::class)->getMock();
+        $session = self::createStub(SessionInterface::class);
 
         $configuration = $this->getProviderConfiguration();
         $configuration['baseUri'] = 'http://example.com/';
@@ -59,7 +59,7 @@ class AtlassianTest extends AbstractProviderTestCase
 
     public function testConstructorHandlesBaseUriWithOutTrailingSlash()
     {
-        $session = $this->getMockBuilder(SessionInterface::class)->getMock();
+        $session = self::createStub(SessionInterface::class);
 
         $configuration = $this->getProviderConfiguration();
         $configuration['baseUri'] = 'http://example.com';

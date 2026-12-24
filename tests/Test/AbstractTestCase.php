@@ -6,15 +6,14 @@
 
 namespace Test;
 
+use GuzzleHttp\Psr7\HttpFactory;
+use GuzzleHttp\Psr7\Response;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use ReflectionClass;
 use SocialConnect\Auth\Service;
-use SocialConnect\HttpClient\RequestFactory;
-use SocialConnect\HttpClient\Response;
-use SocialConnect\HttpClient\StreamFactory;
 use SocialConnect\Common\HttpStack;
 use SocialConnect\Provider\Session\SessionInterface;
 
@@ -24,7 +23,9 @@ abstract class AbstractTestCase extends \PHPUnit\Framework\TestCase
     {
         $reflection = new ReflectionClass($object);
         $reflectionProperty = $reflection->getProperty($property);
-        $reflectionProperty->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $reflectionProperty->setAccessible(true);
+        }
 
         return $reflectionProperty->getValue($object);
     }
@@ -97,19 +98,21 @@ abstract class AbstractTestCase extends \PHPUnit\Framework\TestCase
         $class = new ReflectionClass($object);
 
         $method = $class->getMethod($name);
-        $method->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         return $method->invokeArgs($object, $params);
     }
 
     protected function getRequestFactoryMock(): RequestFactoryInterface
     {
-        return new RequestFactory();
+        return new HttpFactory();
     }
 
     protected function getStreamFactoryMock(): StreamFactoryInterface
     {
-        return new StreamFactory();
+        return new HttpFactory();
     }
 
     protected function getHttpStackMock(?ClientInterface $httpClient = null)

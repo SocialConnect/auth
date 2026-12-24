@@ -58,7 +58,6 @@ class MethodRSASHA1 extends AbstractSignatureMethod
         $signature = null;
 
         openssl_sign($signatureBase, $signature, $privateKeyId, OPENSSL_ALGO_SHA1);
-        openssl_free_key($privateKeyId);
 
         return base64_encode($signature);
     }

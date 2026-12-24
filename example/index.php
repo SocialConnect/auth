@@ -4,47 +4,35 @@
  * @author: Patsura Dmitry https://github.com/ovr <talk@dmtry.me>
  */
 
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+
 error_reporting(-1);
-ini_set('display_errors', 1);
+ini_set('display_errors', '1');
 
-include_once __DIR__ . '/../vendor/autoload.php';
-include_once __DIR__ . '/vendor/autoload.php';
-$configureProviders = include_once 'config.php';
+foreach ([__DIR__ . '/../vendor/autoload.php', __DIR__ . '/vendor/autoload.php'] as $autoload) {
+    if (!is_file($autoload)) {
+        http_response_code(500);
+        exit('Dependencies are missing, run `composer install` in the project root and in the example directory.');
+    }
 
-$httpClient = new \SocialConnect\HttpClient\Curl();
+    require_once $autoload;
+}
+
+// Copy config.php.dist to config.php and fill in credentials of the providers that you need
+$configureProviders = require is_file(__DIR__ . '/config.php')
+    ? __DIR__ . '/config.php'
+    : __DIR__ . '/config.php.dist';
 
 /**
- * By default We are using Curl class from SocialConnect/Common
- * but you can use Guzzle wrapper ^5.3|^6.0
- */
-//$httpClient = new \Http\Adapter\Guzzle6\Client(
-//    new \GuzzleHttp\Client()
-//);
-
-/**
- * Why We need Cache decorator for HTTP Client?
- * Providers like OpenID & OpenIDConnect require US
- * to request OpenID specification (and JWK(s) for OpenIDConnect)
+ * You can use any PSR-18 HTTP client and PSR-17 factories, this example uses Guzzle
  *
- * It's not a good idea to request it every time, because it's unneeded round trip to the server
- * if you are using OpenID or OpenIDConnect we suggest you to use cache
- *
- * If you don`t use providers like (Steam) from OpenID or OpenIDConnect
- * you may skip this because it's not needed
+ * Providers like OpenID & OpenIDConnect request a specification (and JWK(s) for OpenIDConnect).
+ * It's not a good idea to request it every time, because it's an unneeded round trip to the server,
+ * in production we suggest you to use a client that caches responses for them.
  */
-//$httpClient = new \SocialConnect\HttpClient\Cache(
-//    $httpClient,
-//    /**
-//     * You can use any library with PSR-16 (simple-cache) compatibility
-//     */
-//    new \Symfony\Component\Cache\Psr16Cache(
-//        new \Symfony\Component\Cache\Adapter\PhpFilesAdapter(
-//            'socialconnect',
-//            0,
-//            __DIR__ . '/cache'
-//        )
-//    )
-//);
+$httpClient = new \GuzzleHttp\Client();
+$httpFactory = new \GuzzleHttp\Psr7\HttpFactory();
 
 /**
  * By default collection factory is null, in this case Auth\Service will create
@@ -56,30 +44,44 @@ $collectionFactory = null;
 $service = new \SocialConnect\Auth\Service(
     new \SocialConnect\Common\HttpStack(
         $httpClient,
-        new \SocialConnect\HttpClient\RequestFactory(),
-        new \SocialConnect\HttpClient\StreamFactory()
+        $httpFactory,
+        $httpFactory
     ),
     new \SocialConnect\Provider\Session\Session(),
     $configureProviders,
     $collectionFactory
 );
 
-$app = new \Slim\App(
-    [
-        'settings' => [
-            'displayErrorDetails' => true
-        ]
-    ]
-);
+/**
+ * Capture everything that $callback prints to the body of the response
+ */
+$render = function (ResponseInterface $response, callable $callback): ResponseInterface {
+    ob_start();
 
-$app->any('/dump', function() {
-    dump($_POST);
-    dump($_GET);
-    dump($_SERVER);
+    try {
+        $callback();
+    } finally {
+        $output = ob_get_clean();
+    }
+
+    $response->getBody()->write($output);
+
+    return $response;
+};
+
+$app = \Slim\Factory\AppFactory::create();
+$app->addErrorMiddleware(true, true, true);
+
+$app->any('/dump', function (ServerRequestInterface $request, ResponseInterface $response) use ($render) {
+    return $render($response, function () {
+        dump($_POST);
+        dump($_GET);
+        dump($_SERVER);
+    });
 });
 
-$app->get('/auth/cb/{provider}/', function (\Slim\Http\Request $request) use ($service) {
-    $provider = strtolower($request->getAttribute('provider'));
+$app->get('/auth/cb/{provider}/', function (ServerRequestInterface $request, ResponseInterface $response, array $args) use ($service, $render) {
+    $provider = strtolower($args['provider']);
 
     if (!$service->has($provider)) {
         throw new \Exception('Wrong $provider passed in url : ' . $provider);
@@ -87,35 +89,39 @@ $app->get('/auth/cb/{provider}/', function (\Slim\Http\Request $request) use ($s
 
     $provider = $service->getProvider($provider);
 
-    $accessToken = $provider->getAccessTokenByRequestParameters($_GET);
-    dump($accessToken);
+    return $render($response, function () use ($provider, $request) {
+        $accessToken = $provider->getAccessTokenByRequestParameters($request->getQueryParams());
+        dump($accessToken);
 
-    dump($accessToken->getUserId());
-    dump($accessToken->getExpires());
+        dump($accessToken->getUserId());
+        dump($accessToken->getExpires());
 
-    $user = $provider->getIdentity($accessToken);
-    dump($user);
+        $user = $provider->getIdentity($accessToken);
+        dump($user);
+    });
 });
 
-$app->get('/', function () {
-    include_once 'page.php';
+$app->get('/', function (ServerRequestInterface $request, ResponseInterface $response) use ($configureProviders, $render) {
+    return $render($response, function () use ($configureProviders) {
+        require __DIR__ . '/page.php';
+    });
 });
 
-$app->post('/', function () use ($service) {
+$app->post('/', function (ServerRequestInterface $request, ResponseInterface $response) use ($service) {
     try {
-        if (!empty($_POST['provider'])) {
-            $providerName = $_POST['provider'];
-        } else {
+        $providerName = $request->getParsedBody()['provider'] ?? null;
+        if (!is_string($providerName) || $providerName === '') {
             throw new \Exception('No provider passed in POST Request');
         }
 
-        $provider = $service->getProvider($providerName);
-
-        header('Location: ' . $provider->makeAuthUrl());
+        return $response
+            ->withHeader('Location', $service->getProvider($providerName)->makeAuthUrl())
+            ->withStatus(302);
     } catch (\Exception $e) {
-        echo $e->getMessage();
+        $response->getBody()->write(htmlspecialchars($e->getMessage()));
+
+        return $response->withStatus(400);
     }
-    exit;
 });
 
 $app->run();

@@ -28,7 +28,7 @@ class GitHubTest extends AbstractProviderTestCase
                 [
                     'access_token' => $expectedToken
                 ],
-                null,
+                '',
                 '&'
             )
         );

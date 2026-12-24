@@ -3,7 +3,7 @@
     "description": "Implementation of OAuth 2 client specification",
     "type": "library",
     "require": {
-      "php": ">=7.1",
+      "php": "^7.4|^8.0",
       "socialconnect/provider": "^3.0.0"
     },
     "license": "MIT",

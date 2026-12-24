@@ -117,7 +117,21 @@ class Yahoo extends \SocialConnect\OAuth2\AbstractProvider
             'givenName'  => 'firstname',
             'familyName' => 'lastname',
             'username'   => 'username',
-            'gender'     => 'gender',
+            'gender'     => static function ($value, User $user) {
+                switch (strtolower((string) $value)) {
+                    case 'm':
+                    case 'male':
+                        $user->setGender(User::GENDER_MALE);
+                        break;
+                    case 'f':
+                    case 'female':
+                        $user->setGender(User::GENDER_FEMALE);
+                        break;
+                    default:
+                        $user->setGender(null);
+                        break;
+                }
+            },
             'birth_date' => 'birth_date',
         ]);
 

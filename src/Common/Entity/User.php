@@ -11,13 +11,13 @@ class User extends \stdClass
     /**
      * @deprecated Use GENDER_MALE instead!
      */
-    const SEX_MALE = 'male_deprecated';
-    
+    const SEX_MALE = self::GENDER_MALE;
+
     /**
      * @deprecated Use GENDER_FEMALE instead!
      */
-    const SEX_FEMALE = 'female_deprecated';
-    
+    const SEX_FEMALE = self::GENDER_FEMALE;
+
     const GENDER_MALE = 'male';
     const GENDER_FEMALE = 'female';
     const GENDER_OTHER = 'other';
@@ -112,16 +112,6 @@ class User extends \stdClass
      */
     public function setGender(?string $gender): void
     {
-        if ($gender === self::SEX_MALE) {
-            trigger_error('the constant SEX_MALE is deprecated. use GENDER_MALE instead', E_USER_DEPRECATED);
-            $gender = self::GENDER_MALE;
-        }
-        
-        if ($gender === self::SEX_FEMALE) {
-            trigger_error('the constant SEX_FEMALE is deprecated. use GENDER_FEMALE instead', E_USER_DEPRECATED);
-            $gender = self::GENDER_FEMALE;
-        }
-
         if ($gender !== null && !in_array($gender, self::VALID_GENDERS, true)) {
             throw new \InvalidArgumentException('Argument $gender is not valid');
         }

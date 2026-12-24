@@ -28,6 +28,19 @@ class UserTest extends \PHPUnit\Framework\TestCase
         parent::assertNull($user->getGender());
     }
 
+    public function testDeprecatedConstantsMatchGender(): void
+    {
+        $user = new User();
+
+        $user->setGender(User::SEX_MALE);
+        parent::assertSame(User::GENDER_MALE, $user->getGender());
+        parent::assertSame('male', User::SEX_MALE);
+
+        $user->setGender(User::SEX_FEMALE);
+        parent::assertSame(User::GENDER_FEMALE, $user->getGender());
+        parent::assertSame('female', User::SEX_FEMALE);
+    }
+
     public function testSetGenderInvalid(): void
     {
         $this->expectException(\InvalidArgumentException::class);

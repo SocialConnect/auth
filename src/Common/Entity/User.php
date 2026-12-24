@@ -8,9 +8,6 @@ namespace SocialConnect\Common\Entity;
 
 class User extends \stdClass
 {
-    const SEX_MALE = self::GENDER_MALE;
-    const SEX_FEMALE = self::GENDER_FEMALE;
-
     const GENDER_MALE = 'male';
     const GENDER_FEMALE = 'female';
     const GENDER_OTHER = 'other';

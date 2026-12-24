@@ -13,7 +13,6 @@ The table below lists the social networks currently supported. Check the
 |---------------------------------|------------------|--------------|
 | [Steam](#steam)                 | OpenID           |              |
 | Atlassian                       | OAuth1           |              |
-| 500px                           | OAuth1           |              |
 | Trello                          | OAuth1           |              |
 | Tumblr                          | OAuth1           |              |
 | [Twitter](#twitter)             | OAuth1           |              |
@@ -47,7 +46,6 @@ The table below lists the social networks currently supported. Check the
 |-----------------------|-----------|----------|----------|-------|--------|--------|----------|----------|------------|
 | [Steam](#steam)       | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | Twitter               | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
-| 500px                 | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | Tumblr                | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | Trello                | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | Amazon                | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |

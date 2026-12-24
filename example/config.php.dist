@@ -93,10 +93,6 @@ return [
             'applicationSecret' => '',
             'scope' => ['user_read']
         ],
-        'px500' => [
-            'applicationId' => '',
-            'applicationSecret' => ''
-        ],
         'bitbucket' => [
             'applicationId' => '',
             'applicationSecret' => '',

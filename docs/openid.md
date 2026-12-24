@@ -26,4 +26,4 @@ Library has built in support for the following providers:
 
 | Adapter Unique Name             | API Version  |
 |---------------------------------|--------------|
-| [Steam](#steam)                 |              |
+| [Steam](/providers.html#steam)  |              |

@@ -15,7 +15,6 @@ OAuth1 client implementation for `socialconnect/auth` project.
 | Atlassian                       |              |
 | Trello                          |              |
 | Tumblr                          |              |
-| Twitter                         |              |
 
 ### License
 

@@ -219,7 +219,8 @@ abstract class AbstractProvider extends AbstractBaseProvider
         );
 
         $content = $response->getBody()->getContents();
-        if (preg_match('/is_valid\s*:\s*true/i', $content)) {
+        // Response is a list of "key:value" lines, match the whole line to ignore this text inside other fields
+        if (preg_match('/^is_valid:true$/m', $content)) {
             return new AccessToken(
                 $identity,
                 $this->parseUserIdFromIdentity($identity)

@@ -125,6 +125,28 @@ class SteamTest extends AbstractProviderTestCase
         }
     }
 
+    #[DataProvider('getNegativeVerificationResponses')]
+    public function testNegativeVerificationResponseIsRejected(string $verificationResponse)
+    {
+        $requestedUrls = [];
+
+        $this->expectException(InvalidAccessToken::class);
+
+        $this->getProvider($this->createHttpClient($requestedUrls, $verificationResponse))
+            ->getAccessTokenByRequestParameters($this->getCallbackParameters());
+    }
+
+    public static function getNegativeVerificationResponses(): array
+    {
+        return [
+            'true inside another field' => ["is_valid:false\ninvalidate_handle:is_valid:true\n"],
+            'key with a prefix' => ["is_valid:false\nnot_is_valid:true\n"],
+            'value with a suffix' => ["is_valid:trueish\n"],
+            'value on the next line' => ["is_valid:\ntrue\n"],
+            'empty response' => [''],
+        ];
+    }
+
     private function getCallbackParameters(): array
     {
         return [
@@ -142,19 +164,23 @@ class SteamTest extends AbstractProviderTestCase
     /**
      * Steam rejects the signature, any other server accepts it
      */
-    private function createHttpClient(array &$requestedUrls): ClientInterface
-    {
+    private function createHttpClient(
+        array &$requestedUrls,
+        string $steamResponse = "ns:http://specs.openid.net/auth/2.0\nis_valid:false\n"
+    ): ClientInterface {
         $httpClient = $this->createStub(ClientInterface::class);
 
         $httpClient->method('sendRequest')->willReturnCallback(
-            function (RequestInterface $request) use (&$requestedUrls) {
+            function (RequestInterface $request) use (&$requestedUrls, $steamResponse) {
                 $requestedUrls[] = (string) $request->getUri();
                 $host = $request->getUri()->getHost();
 
                 if ($request->getMethod() === 'POST') {
-                    $isValid = $host === 'steamcommunity.com' ? 'false' : 'true';
-
-                    return $this->createResponse("ns:http://specs.openid.net/auth/2.0\nis_valid:{$isValid}\n");
+                    return $this->createResponse(
+                        $host === 'steamcommunity.com'
+                            ? $steamResponse
+                            : "ns:http://specs.openid.net/auth/2.0\nis_valid:true\n"
+                    );
                 }
 
                 $endpoint = $host === 'steamcommunity.com'

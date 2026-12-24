@@ -204,10 +204,7 @@ abstract class AbstractProviderTestCase extends \Test\Provider\AbstractProviderT
     {
         $this->expectException(Unauthorized::class);
 
-        $sessionMock = $this->getMockBuilder(\SocialConnect\Provider\Session\Session::class)
-            ->disableOriginalConstructor()
-            ->disableProxyingToOriginalMethods()
-            ->getMock();
+        $sessionMock = self::createStub(\SocialConnect\Provider\Session\Session::class);
 
         $provider = $this->getProvider(null, $sessionMock);
 

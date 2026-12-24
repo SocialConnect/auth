@@ -39,10 +39,10 @@ class MethodRSASHA1Test extends AbstractTestCase
     {
         $signer = new MethodRSASHA1(__DIR__ . '/../_assets/testkey.pem');
 
-        $consumer = $this->getMockBuilder(Consumer::class)->disableOriginalConstructor()->getMock();
+        $consumer = self::createStub(Consumer::class);
         $consumer->method('getSecret')->willReturn('consumerSecret');
 
-        $token = $this->getMockBuilder(Token::class)->disableOriginalConstructor()->getMock();
+        $token = self::createStub(Token::class);
         $token->method('getSecret')->willReturn('tokenSecret');
 
         $signature = $signer->buildSignature('baseString', $consumer, $token);

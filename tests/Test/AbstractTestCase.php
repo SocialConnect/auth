@@ -112,10 +112,7 @@ abstract class AbstractTestCase extends \PHPUnit\Framework\TestCase
     protected function getHttpStackMock(?ClientInterface $httpClient = null)
     {
         if (!$httpClient) {
-            $httpClient = $this->getMockBuilder(ClientInterface::class)
-                ->disableOriginalConstructor()
-                ->disableProxyingToOriginalMethods()
-                ->getMock();
+            $httpClient = self::createStub(ClientInterface::class);
         }
 
         return new HttpStack(
@@ -127,10 +124,7 @@ abstract class AbstractTestCase extends \PHPUnit\Framework\TestCase
 
     protected function getService()
     {
-        $session = $this->getMockBuilder(\SocialConnect\Provider\Session\Session::class)
-            ->disableOriginalConstructor()
-            ->disableProxyingToOriginalMethods()
-            ->getMock();
+        $session = self::createStub(\SocialConnect\Provider\Session\Session::class);
 
         $service = new Service(
             $this->getHttpStackMock(),

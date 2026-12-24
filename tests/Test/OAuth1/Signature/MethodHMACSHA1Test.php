@@ -17,10 +17,10 @@ class MethodHMACSHA1Test extends AbstractTestCase
     {
         $signer = new MethodHMACSHA1();
 
-        $consumer = $this->getMockBuilder(Consumer::class)->disableOriginalConstructor()->getMock();
+        $consumer = self::createStub(Consumer::class);
         $consumer->method('getSecret')->willReturn('consumerSecret');
 
-        $token = $this->getMockBuilder(Token::class)->disableOriginalConstructor()->getMock();
+        $token = self::createStub(Token::class);
         $token->method('getSecret')->willReturn('tokenSecret');
 
         $signature = $signer->buildSignature('signature', $consumer, $token);

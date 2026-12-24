@@ -1,6 +1,21 @@
 <?xml version="1.0"?>
-<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" backupGlobals="false" backupStaticAttributes="false" colors="true" convertErrorsToExceptions="true" convertNoticesToExceptions="true" convertWarningsToExceptions="true" processIsolation="false" stopOnFailure="false" bootstrap="./vendor/autoload.php" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd">
-    <coverage>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="./vendor/autoload.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+         displayDetailsOnTestsThatTriggerErrors="true"
+         displayDetailsOnTestsThatTriggerNotices="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         failOnNotice="true"
+         failOnWarning="true">
+    <testsuites>
+        <testsuite name="Tests">
+            <directory>./tests/Test/</directory>
+        </testsuite>
+    </testsuites>
+    <source>
         <include>
             <directory>./src</directory>
         </include>
@@ -10,18 +25,14 @@
             <directory>./src/OpenID/Exception</directory>
             <directory>./src/OpenIDConnect/Exception</directory>
             <directory>./src/Common/Exception</directory>
-            <directory>./vendor/</directory>
             <file>./src/Common/HttpClient.php</file>
         </exclude>
+    </source>
+    <coverage>
         <report>
             <clover outputFile="build/logs/clover.xml"/>
             <html outputDirectory="build/html"/>
             <text outputFile="php://stdout" showUncoveredFiles="false"/>
         </report>
     </coverage>
-    <testsuites>
-        <testsuite name="Tests">
-            <directory>./tests/Test/</directory>
-        </testsuite>
-    </testsuites>
 </phpunit>

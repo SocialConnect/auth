@@ -30,9 +30,9 @@ jobs:
     - name: Run PHPUnit
       run: |
         if [[ ${{ matrix.php-version }} == '8.3' ]]; then
-          vendor/bin/phpunit -v --debug --coverage-clover=coverage.clover
+          vendor/bin/phpunit --coverage-clover=coverage.clover
         else
-          vendor/bin/phpunit -v --no-coverage
+          vendor/bin/phpunit --no-coverage
         fi
 
     - name: Code Coverage Report

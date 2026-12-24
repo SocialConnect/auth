@@ -31,7 +31,6 @@ class CollectionFactory implements FactoryInterface
         OAuth2\Provider\GitHub::NAME        => OAuth2\Provider\GitHub::class,
         OAuth2\Provider\Instagram::NAME     => OAuth2\Provider\Instagram::class,
         OAuth2\Provider\Vk::NAME            => OAuth2\Provider\Vk::class,
-        OAuth2\Provider\SmashCast::NAME     => OAuth2\Provider\SmashCast::class,
         OAuth2\Provider\Slack::NAME         => OAuth2\Provider\Slack::class,
         OAuth2\Provider\Steein::NAME        => OAuth2\Provider\Steein::class,
         OAuth2\Provider\Twitch::NAME        => OAuth2\Provider\Twitch::class,

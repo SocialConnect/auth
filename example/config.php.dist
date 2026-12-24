@@ -186,11 +186,6 @@ return [
                 'email'
             ]
         ],
-        'smashcast' => [
-            'applicationId' => '',
-            'applicationSecret' => '',
-            'scope' => []
-        ],
         'steein' => [
             'applicationId' => '',
             'applicationSecret' => '',

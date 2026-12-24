@@ -8,6 +8,7 @@ namespace Test\Auth;
 
 use SocialConnect\Auth\CollectionFactory;
 use Test\AbstractTestCase;
+use Test\Provider\ProviderMock;
 
 class FactoryTest extends AbstractTestCase
 {
@@ -25,5 +26,35 @@ class FactoryTest extends AbstractTestCase
 
         $this->assertSame('applicationIdTest', $consumer->getKey());
         $this->assertSame('applicationSecretTest', $consumer->getSecret());
+    }
+
+    public function testRegisterCustomProvider()
+    {
+        $factory = new CollectionFactory();
+        $this->assertFalse($factory->has('MyCompany'));
+
+        $factory->register('MyCompany', ProviderMock::class);
+
+        $this->assertCustomProvider($factory);
+        $this->assertTrue($factory->has('github'), 'Built-in providers must be kept');
+    }
+
+    public function testCustomProviderFromConstructor()
+    {
+        $factory = new CollectionFactory(['MyCompany' => ProviderMock::class]);
+
+        $this->assertCustomProvider($factory);
+        $this->assertFalse($factory->has('github'), 'Built-in providers must be replaced');
+    }
+
+    private function assertCustomProvider(CollectionFactory $factory): void
+    {
+        foreach (['MyCompany', 'mycompany'] as $name) {
+            $this->assertTrue($factory->has($name));
+            $this->assertInstanceOf(ProviderMock::class, $factory->factory($name, [
+                'applicationId' => 'applicationIdTest',
+                'applicationSecret' => 'applicationSecretTest'
+            ], $this->getService()));
+        }
     }
 }

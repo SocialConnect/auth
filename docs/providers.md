@@ -9,6 +9,8 @@ nav_order: 1
 The table below lists the social networks currently supported. Check the
 `example/config.php.dist` file for example configuration for each provider.
 
+Your service is not in the list? See how to [create a custom provider](/custom-provider.html).
+
 | Adapter Unique Name             | Protocol         | API Version  |
 |---------------------------------|------------------|--------------|
 | [Steam](#steam)                 | OpenID           |              |

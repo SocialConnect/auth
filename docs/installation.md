@@ -131,6 +131,9 @@ $service = new \SocialConnect\Auth\Service(
 );
 ```
 
+If the service you need is not in the list of [supported providers](/providers.html), see how to
+[create a custom provider](/custom-provider.html).
+
 ## Write code in your Controller
 
 Next create you loginAction:

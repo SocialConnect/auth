@@ -186,14 +186,6 @@ return [
                 'email'
             ]
         ],
-        'steein' => [
-            'applicationId' => '',
-            'applicationSecret' => '',
-            'scope' => [
-                'users',
-                'email'
-            ]
-        ],
         // https://www.reddit.com/prefs/apps/
         'reddit' => [
             'applicationId' => '',

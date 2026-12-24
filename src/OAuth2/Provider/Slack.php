@@ -14,7 +14,7 @@ use SocialConnect\Common\Entity\User;
 
 class Slack extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const string NAME = 'slack';
+    public const NAME = 'slack';
 
     /**
      * {@inheritdoc}

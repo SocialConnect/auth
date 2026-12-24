@@ -18,7 +18,7 @@ use SocialConnect\Provider\Session\SessionInterface;
 
 class Atlassian extends AbstractProvider
 {
-    public const string NAME = 'atlassian';
+    public const NAME = 'atlassian';
 
     private string $baseUri;
 

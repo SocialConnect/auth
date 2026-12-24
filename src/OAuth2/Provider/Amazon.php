@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class Amazon extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const string NAME = 'amazon';
+    public const NAME = 'amazon';
 
     /**
      * {@inheritdoc}

@@ -18,7 +18,7 @@ use SocialConnect\Provider\Exception\InvalidResponse;
  */
 class Twitter extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const string NAME = 'twitter';
+    public const NAME = 'twitter';
 
     /**
      * PKCE is required by X

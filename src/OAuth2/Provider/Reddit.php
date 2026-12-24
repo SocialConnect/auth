@@ -14,7 +14,7 @@ use SocialConnect\Common\Entity\User;
 
 class Reddit extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const string NAME = 'reddit';
+    public const NAME = 'reddit';
 
     public function getBaseUri(): string
     {

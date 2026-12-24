@@ -15,7 +15,7 @@ use SocialConnect\Common\Entity\User;
 
 class Google extends AbstractProvider
 {
-    public const string NAME = 'google';
+    public const NAME = 'google';
 
     /**
      * {@inheritdoc}

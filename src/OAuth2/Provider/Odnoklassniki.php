@@ -17,7 +17,7 @@ use SocialConnect\Common\Entity\User;
  */
 class Odnoklassniki extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const string NAME = 'odnoklassniki';
+    public const NAME = 'odnoklassniki';
 
     /**
      * {@inheritdoc}

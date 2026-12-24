@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class WordPress extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const string NAME = 'wordpress';
+    public const NAME = 'wordpress';
 
     /**
      * {@inheritdoc}

@@ -19,7 +19,7 @@ use SocialConnect\OpenIDConnect\AbstractProvider;
  */
 class Apple extends AbstractProvider
 {
-    public const string NAME = 'apple';
+    public const NAME = 'apple';
 
     /**
      * {@inheritdoc}

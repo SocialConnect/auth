@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class GitLab extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const string NAME = 'gitlab';
+    public const NAME = 'gitlab';
 
     /**
      * {@inheritdoc}

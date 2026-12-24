@@ -13,7 +13,7 @@ use SocialConnect\Provider\Session\SessionInterface;
 
 class Keycloak extends AbstractProvider
 {
-    public const string NAME = 'keycloak';
+    public const NAME = 'keycloak';
 
     protected string $name = self::NAME;
 

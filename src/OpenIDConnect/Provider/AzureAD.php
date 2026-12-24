@@ -13,7 +13,7 @@ use SocialConnect\Provider\Session\SessionInterface;
 
 class AzureAD extends AbstractProvider
 {
-    public const string NAME = 'azure-ad';
+    public const NAME = 'azure-ad';
     public const string MS_GRAPH_API = 'https://graph.microsoft.com';
 
     private readonly string $baseUri;

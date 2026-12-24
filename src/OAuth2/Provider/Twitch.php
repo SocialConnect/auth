@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class Twitch extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const string NAME = 'twitch';
+    public const NAME = 'twitch';
 
     /**
      * {@inheritdoc}

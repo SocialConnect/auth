@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class Bitbucket extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const string NAME = 'bitbucket';
+    public const NAME = 'bitbucket';
 
     /**
      * {@inheritdoc}

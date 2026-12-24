@@ -16,7 +16,7 @@ use SocialConnect\OAuth2\AccessToken;
 
 class Yahoo extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const string NAME = 'yahoo';
+    public const NAME = 'yahoo';
 
     /**
      * {@inheritdoc}

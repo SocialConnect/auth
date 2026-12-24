@@ -10,7 +10,7 @@ nav_order: 2
 Before We start, you should known related requirements for your environment:
 
 - PHP 7.4 or above.
-- PHP Sessions (or use stateless mode for OAuth2 and OpenID Connect)
+- PHP Sessions (or use stateless mode for OAuth2, OpenID and OpenID Connect)
 - Curl extension (or you can use stream adapter)
 - JSON extension
 

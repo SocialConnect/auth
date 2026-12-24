@@ -14,10 +14,10 @@ allow developers to easily create OpenID clients.
 
 ## Installation
 
-You can install this package via composer:
+This package is a part of `socialconnect/auth`, you can install it via composer:
 
 ```sh
-$ composer require socialconnect/openid:^3.0
+$ composer require socialconnect/auth:^4.0
 ```
 
 ## Supported providers

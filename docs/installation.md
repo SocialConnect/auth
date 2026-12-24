@@ -9,9 +9,9 @@ nav_order: 2
 
 Before We start, you should known related requirements for your environment:
 
-- PHP 7.4 or above.
+- PHP 8.3 or above.
 - PHP Sessions (or use stateless mode for OAuth2, OpenID and OpenID Connect)
-- Curl extension (or you can use stream adapter)
+- HTTP client with PSR-18 compatibility and PSR-17 factories, see [how to choose it](#choosing-http-client)
 - JSON extension
 
 ## Installation
@@ -29,7 +29,7 @@ $ curl -sS https://getcomposer.org/installer | php
 ```json
 {
   "require": {
-    "socialconnect/auth": "^3.0"
+    "socialconnect/auth": "^4.0"
   }
 }
 ```
@@ -41,78 +41,59 @@ $ curl -sS https://getcomposer.org/installer | php
 After installation `socialconnect/auth`, you should decided what HTTP-client you will use, the main requirement that HTTP-client
 should be compatibility with PSR-18.
 
-### Using socialconnect/http-client (recommended)
+### Using guzzle (recommended)
 
-We had `socialconnect/http-client` package, it's our implementation of PSR-18 (HTTP-Client) based on top of `guzzle/psr-7` library.
-
-Run `composer require socialconnect/http-client`
+Run `composer require guzzlehttp/guzzle`
 
 ```php
-// You can use any HTTP client with PSR-18 compatibility
-$httpClient = new \SocialConnect\HttpClient\Curl();
+$httpClient = new \GuzzleHttp\Client();
+$httpFactory = new \GuzzleHttp\Psr7\HttpFactory();
+
+$httpStack = new \SocialConnect\Common\HttpStack(
+    // HTTP-client `Psr\Http\Client\ClientInterface`
+    $httpClient,
+    // RequestFactory that implements Psr\Http\Message\RequestFactoryInterface
+    $httpFactory,
+    // StreamFactory that implements Psr\Http\Message\StreamFactoryInterface
+    $httpFactory
+);
 ```
 
-#### HttpClient and caching (useful for OpenID & OpenIDConnect)
+You can use any other HTTP client with PSR-18 compatibility in the same way.
 
-Why do we need cache decorator for HTTP Client?
+`socialconnect/http-client` is not recommended anymore: it requires `guzzlehttp/psr7` 1.x, which Composer refuses to
+install because of security advisories.
 
-Providers like OpenID & OpenIDConnect require US to request OpenID specification (and JWK(s) for OpenIDConnect).
+#### Caching (useful for OpenID & OpenIDConnect)
 
-It's not a best practice to request it every time, because it's unneeded round trip to the server, 
+Providers like OpenID & OpenIDConnect require us to request a specification (and JWK(s) for OpenIDConnect).
+
+It's not a good practice to request it every time, because it's an unneeded round trip to the server,
 if you are using OpenID or OpenIDConnect we suggest you to use cache.
- 
+
+Run `composer require kevinrob/guzzle-cache-middleware symfony/cache`
+
 ```php
-$httpClient = new \SocialConnect\HttpClient\Cache(
-    $httpClient,
-    /**
-     * You can use any library with PSR-16 (simple-cache) compatibility
-     */
-    new \Symfony\Component\Cache\Psr16Cache(
-        new \Symfony\Component\Cache\Adapter\PhpFilesAdapter(
-            'socialconnect',
-            0,
-            __DIR__ . '/cache'
-        )
+$cache = new \Symfony\Component\Cache\Psr16Cache(
+    new \Symfony\Component\Cache\Adapter\PhpFilesAdapter(
+        'socialconnect',
+        0,
+        __DIR__ . '/cache'
     )
 );
 
-$httpStack = new \SocialConnect\Provider\HttpStack(
-    $httpClient,
-    new \SocialConnect\HttpClient\RequestFactory(),
-    new \SocialConnect\HttpClient\StreamFactory()
-);
-```
-
-### Using zelenin/http-client
-
-1. `composer require zelenin/http-client:^4.0`
-
-```php
-$httpClient = (new \Zelenin\HttpClient\ClientFactory())->create();
-
-$httpStack = new \SocialConnect\Provider\HttpStack(
-    $httpClient,
-    new \Zend\Diactoros\RequestFactory(),
-    new \Zend\Diactoros\StreamFactory()
-);
-```
-
-### Using guzzle
-
-1. `composer require guzzlehttp/guzzle`
-2. `composer require php-http/guzzle6-adapter`
-
-```php
-$httpClient = new \Http\Adapter\Guzzle6\Client(
-    new \GuzzleHttp\Client()
+$handlerStack = \GuzzleHttp\HandlerStack::create();
+$handlerStack->push(
+    new \Kevinrob\GuzzleCache\CacheMiddleware(
+        new \Kevinrob\GuzzleCache\Strategy\PrivateCacheStrategy(
+            // You can use any library with PSR-16 (simple-cache) compatibility
+            new \Kevinrob\GuzzleCache\Storage\Psr16CacheStorage($cache)
+        )
+    ),
+    'cache'
 );
 
-$httpStack = new \SocialConnect\Provider\HttpStack(
-    $httpClient,
-    // @todo Where is factories?
-    new \SocialConnect\HttpClient\RequestFactory(),
-    new \SocialConnect\HttpClient\StreamFactory()
-);
+$httpClient = new \GuzzleHttp\Client(['handler' => $handlerStack]);
 ```
 
 ## Configure AuthService
@@ -135,13 +116,6 @@ $configureProviders = [
     ],
 ];
 
-$service = new \SocialConnect\Auth\Service(
-    $httpStack,
-    new \SocialConnect\Provider\Session\Session(),
-    $configureProviders,
-    $collectionFactory
-);
-
 /**
  * By default collection factory is null, in this case Auth\Service will create 
  * a new instance of \SocialConnect\Auth\CollectionFactory
@@ -150,7 +124,7 @@ $service = new \SocialConnect\Auth\Service(
 $collectionFactory = null;
 
 $service = new \SocialConnect\Auth\Service(
-    $httpClient,
+    $httpStack,
     new \SocialConnect\Provider\Session\Session(),
     $configureProviders,
     $collectionFactory

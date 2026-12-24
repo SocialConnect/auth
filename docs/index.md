@@ -26,7 +26,18 @@ SocialConnect/Auth is modern open-source social sign library for PHP.
 
 Before We start, you should known related requirements for your environment:
 
-- PHP 7.1 or above.
+- PHP 8.3 or above.
 - PHP Sessions (or use stateless mode for OAuth2, OpenID and OpenID Connect)
-- Curl extension (or you can use stream adapter)
+- HTTP client with PSR-18 compatibility and PSR-17 factories, see [how to choose it](/installation.html#choosing-http-client)
 - JSON extension
+
+## Versions
+
+| Version | Status  | EOL        | PHP Version |
+|---------|---------|------------|-------------|
+| 4.x     | Current | --         | >= 8.3      |
+| 3.x     | EOL     | 2026-12-24 | >= 7.4      |
+| 2.x     | EOL     | 2020-06-01 | >= 7.0      |
+| 1.x     | EOL     | 2020-01-24 | >= 5.5      |
+
+3.x is no longer supported and doesn't receive security fixes, see [how to migrate from 3.x to 4.x](/migration.4x.html).

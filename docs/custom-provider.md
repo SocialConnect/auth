@@ -3,7 +3,7 @@ layout: page
 title: Custom provider
 parent: Documentation
 sidebar_label: Custom provider
-nav_order: 4
+nav_order: 5
 ---
 
 If a service is not in the list of [supported providers](/providers.html), you can write your own provider and register it,

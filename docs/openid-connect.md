@@ -24,8 +24,19 @@ socialconnect/jwx
 You can install this package via composer:
 
 ```sh
-$ composer require socialconnect/openid-connect:^3.0
+$ composer require socialconnect/openid-connect:^4.0
 ```
+
+## Validation of ID token
+
+ID token is accepted only when:
+
+- it's signed with `RS256`, `RS384` or `RS512` by a key from JWKS of the provider
+- `iss` matches the issuer of the provider
+- `aud` contains your `applicationId`
+
+Otherwise `SocialConnect\OpenIDConnect\Exception\InvalidJWT` is thrown. Google and Keycloak also check that `sub` of
+userinfo is the same as in ID token.
 
 ## Supported providers
 

@@ -17,7 +17,7 @@ allow developers to easily create OpenID clients.
 You can install this package via composer:
 
 ```sh
-$ composer require socialconnect/openid:^3.0
+$ composer require socialconnect/openid:^4.0
 ```
 
 ## Supported providers

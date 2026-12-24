@@ -16,7 +16,7 @@ allow developers to easily create OAuth1 clients.
 You can install this package via composer:
 
 ```sh
-$ composer require socialconnect/oauth1:^3.0
+$ composer require socialconnect/oauth1:^4.0
 ```
 
 ## Supported providers

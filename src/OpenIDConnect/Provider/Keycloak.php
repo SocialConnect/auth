@@ -67,6 +67,8 @@ class Keycloak extends AbstractProvider
 
         $response = $this->request('GET', $url, [], $accessToken, []);
 
+        $this->assertSameSubject($accessToken, $response['sub'] ?? null);
+
         $hydrator = new ArrayHydrator($this->hydrateMapper + [
                 'sub' => 'id',
                 'preferred_username' => 'username',

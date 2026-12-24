@@ -14,6 +14,19 @@ OpenID-Connect client implementation for `socialconnect/auth` project.
 |---------------------------------|--------------|
 | Google                          |              |
 
+## ID token validation
+
+`getAccessTokenByRequestParameters()`, `parseToken()` and `createAccessToken()` accept an ID token only when:
+
+- it's signed by a key of the provider with `RS256`, `RS384` or `RS512`;
+- `iss` is equal to the issuer of the provider;
+- `aud` contains your `applicationId`, and `azp` is equal to it when there are several audiences.
+
+Otherwise, an exception is thrown. Tokens issued for another client ID, including your own mobile application, are rejected:
+configure a separate provider instance with that client ID to accept them.
+
+If you override `discover()` in your own provider, the result must contain both `issuer` and `jwks_uri`.
+
 ### License
 
 This project is open-sourced software licensed under the MIT License.

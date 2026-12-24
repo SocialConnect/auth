@@ -4,6 +4,7 @@ namespace Test\OpenIDConnect\Provider;
 
 use Psr\Http\Message\ResponseInterface;
 use SocialConnect\OAuth2\AccessToken;
+use SocialConnect\OpenIDConnect\Exception\InvalidJWT;
 use SocialConnect\OpenIDConnect\Provider\Keycloak;
 use SocialConnect\Provider\Exception\InvalidProviderConfiguration;
 use SocialConnect\Provider\Exception\InvalidResponse;
@@ -11,6 +12,11 @@ use SocialConnect\Provider\Session\SessionInterface;
 
 class KeycloakTest extends AbstractProviderTestCase
 {
+    protected function getIssuer(): string
+    {
+        return 'https://keycloak_server/auth/realms/your_master';
+    }
+
     /**
      * {@inheritdoc}
      */
@@ -59,5 +65,55 @@ class KeycloakTest extends AbstractProviderTestCase
 
         $this->getProvider($this->mockClientResponse('123'))
             ->getIdentity(new AccessToken(['access_token' => 'token']));
+    }
+
+    public function testGetIdentityWithSameSubject()
+    {
+        $provider = $this->getOpenIDProvider(null, ['sub' => 'user-1']);
+
+        parent::assertSame('user-1', $provider->getIdentity($this->createToken($provider))->id);
+    }
+
+    public function testGetIdentityWithAnotherSubject()
+    {
+        $provider = $this->getOpenIDProvider(null, ['sub' => 'victim']);
+        $token = $this->createToken($provider);
+
+        $this->expectException(InvalidJWT::class);
+        $this->expectExceptionMessage('sub (Subject)');
+
+        $provider->getIdentity($token);
+    }
+
+    public function testGetIdentityWithoutSubject()
+    {
+        $provider = $this->getOpenIDProvider(null, ['name' => 'victim']);
+        $token = $this->createToken($provider, ['sub' => null]);
+
+        $this->expectException(InvalidJWT::class);
+        $this->expectExceptionMessage('sub (Subject)');
+
+        $provider->getIdentity($token);
+    }
+
+    public function testDiscoveryRequestedOnce()
+    {
+        $this->createToken($this->getOpenIDProvider());
+
+        parent::assertSame(
+            [
+                'https://keycloak_server/auth/realms/your_master/.well-known/openid-configuration',
+                'https://idp.test/keys',
+            ],
+            $this->requestedUrls
+        );
+    }
+
+    public function testDiscoveryWithoutIssuer()
+    {
+        $this->expectException(InvalidJWT::class);
+        $this->expectExceptionMessage('Unknown issuer');
+
+        $this->createToken($this->getOpenIDProvider(['jwks_uri' => 'https://idp.test/keys']));
     }
 }

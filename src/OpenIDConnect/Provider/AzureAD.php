@@ -6,6 +6,7 @@ namespace SocialConnect\OpenIDConnect\Provider;
 
 use SocialConnect\Common\ArrayHydrator;
 use SocialConnect\Common\Entity\User;
+use SocialConnect\OpenIDConnect\Exception\InvalidJWT;
 use SocialConnect\Provider\AccessTokenInterface;
 use SocialConnect\OpenIDConnect\AbstractProvider;
 use SocialConnect\Common\HttpStack;
@@ -67,6 +68,27 @@ class AzureAD extends AbstractProvider
     public function getName(): string
     {
         return self::NAME;
+    }
+
+    /**
+     * Multi-tenant directories (common, organizations) return a template instead of the real issuer
+     *
+     * {@inheritdoc}
+     */
+    protected function getExpectedIssuer(array $payload): string
+    {
+        $issuer = parent::getExpectedIssuer($payload);
+
+        if (!str_contains($issuer, '{tenantid}')) {
+            return $issuer;
+        }
+
+        $tenantId = $payload['tid'] ?? null;
+        if (!is_string($tenantId) || $tenantId === '') {
+            throw new InvalidJWT('tid (Tenant ID) claim is required to validate the issuer');
+        }
+
+        return str_replace('{tenantid}', $tenantId, $issuer);
     }
 
     public function prepareRequest(string $method, string $uri, array &$headers, array &$query, ?AccessTokenInterface $accessToken = null): void

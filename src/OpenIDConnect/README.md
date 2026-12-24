@@ -13,7 +13,6 @@ OpenID-Connect client implementation for `socialconnect/auth` project.
 | Adapter Unique Name             | API Version  |
 |---------------------------------|--------------|
 | Google                          |              |
-| PixelIn                         |              |
 
 ### License
 

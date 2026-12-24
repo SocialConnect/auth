@@ -39,7 +39,6 @@ The table below lists the social networks currently supported. Check the
 | Yahoo!                          | OAuth2           |              |
 | Wordpress                       | OAuth2           |              |
 | Google                          | OpenIDConnect    |              |
-| PixelIn                         | OpenIDConnect    |              |
 | Keycloak                        | OpenIDConnect    |              |
 
 ## User fields compatibility matrix

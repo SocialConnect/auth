@@ -150,13 +150,6 @@ return [
             'applicationSecret' => '',
             'scope' => []
         ],
-        'pixelpin' => [
-            'applicationId' => '',
-            'applicationSecret' => '',
-            'scope' => [
-                'email'
-            ]
-        ],
         // https://discordapp.com/developers/applications/me
         'discord' => [
             'applicationId' => '',

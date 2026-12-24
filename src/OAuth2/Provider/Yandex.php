@@ -73,7 +73,7 @@ class Yandex extends \SocialConnect\OAuth2\AbstractProvider
             'default_email' => 'email',
             'real_name' => 'fullname',
             'sex' => static function ($value, User $user) {
-                $user->setSex($value === 'male' ?  User::SEX_MALE : User::SEX_FEMALE);
+                $user->setGender($value === 'male' ?  User::GENDER_MALE : User::GENDER_FEMALE);
             },
             'birthday' => static function ($value, User $user) {
                 $user->setBirthday(

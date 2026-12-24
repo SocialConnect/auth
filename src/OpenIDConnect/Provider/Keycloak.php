@@ -78,7 +78,7 @@ class Keycloak extends AbstractProvider
                 'email_verified' => 'emailVerified',
                 'name' => 'fullname',
                 'gender' => static function ($value, User $user) {
-                    $user->setSex($value);
+                    $user->setGender($value);
                 },
                 'birthdate' => static function ($value, User $user) {
                     $user->setBirthday(date_create($value, new \DateTimeZone('UTC')));
@@ -122,7 +122,7 @@ class Keycloak extends AbstractProvider
             'email_verified' => 'emailVerified',
             'name' => 'fullname',
             'gender' => static function ($value, User $user) {
-                $user->setSex($value);
+                $user->setGender($value);
             },
             'birthdate' => static function ($value, User $user) {
                 $user->setBirthday(date_create($value, new \DateTimeZone('UTC')));

@@ -8,8 +8,18 @@ namespace SocialConnect\Common\Entity;
 
 class User extends \stdClass
 {
-    const SEX_MALE = 'male';
-    const SEX_FEMALE = 'female';
+    const GENDER_MALE = 'male';
+    const GENDER_FEMALE = 'female';
+    const GENDER_OTHER = 'other';
+
+    /**
+     * Values accepted by setGender()
+     */
+    const VALID_GENDERS = [
+        self::GENDER_MALE,
+        self::GENDER_FEMALE,
+        self::GENDER_OTHER,
+    ];
 
     /**
      * @var string
@@ -47,11 +57,11 @@ class User extends \stdClass
     public $username;
 
     /**
-     * Should be female or male
+     * One of the GENDER_-constants or null when the provider did not supply it
      *
      * @var string|null
      */
-    protected $sex;
+    protected $gender;
 
     /**
      * @var string|null
@@ -80,22 +90,40 @@ class User extends \stdClass
     }
 
     /**
-     * @return string|null
+     * @return string|null One of the GENDER_-constants or null when it is not known
      */
-    public function getSex(): ?string
+    public function getGender(): ?string
     {
-        return $this->sex;
+        return $this->gender;
     }
 
     /**
-     * @param string $sex
+     * @param string|null $gender One of the GENDER_-constants or null when it is not known
      */
-    public function setSex(string $sex): void
+    public function setGender(?string $gender): void
     {
-        if ($sex !== self::SEX_MALE && $sex !== self::SEX_FEMALE) {
-            throw new \InvalidArgumentException('Argument $sex is not valid');
+        if ($gender !== null && !in_array($gender, self::VALID_GENDERS, true)) {
+            throw new \InvalidArgumentException('Argument $gender is not valid');
         }
 
-        $this->sex = $sex;
+        $this->gender = $gender;
+    }
+    
+    /**
+     * @deprecated use `getGender` instead
+     */
+    public function getSex() : ?string
+    {
+        trigger_error('getSex is deprecated. Use getGender instead', E_USER_DEPRECATED);
+        return $this->getGender();
+    }
+    
+    /**
+     * @deprecated Use setGender instead
+     */
+    public function setSex(string $sex) : void
+    {
+        trigger_error('setSex is deprecated. Use setGender instead', E_USER_DEPRECATED);
+        $this->setGender($sex);
     }
 }

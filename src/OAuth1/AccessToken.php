@@ -32,13 +32,27 @@ class AccessToken extends \SocialConnect\OAuth1\Token implements AccessTokenInte
 
         parent::__construct($token['oauth_token'], $token['oauth_token_secret']);
 
-        if (isset($token['user_id'])) {
-            $this->userId = (string) $token['user_id'];
+        $this->userId = self::getOptionalString($token, 'user_id');
+        $this->screenName = self::getOptionalString($token, 'screen_name');
+    }
+
+    /**
+     * @param array $token
+     * @param string $field
+     * @return string|null
+     * @throws InvalidAccessToken
+     */
+    private static function getOptionalString(array $token, string $field): ?string
+    {
+        if (!isset($token[$field])) {
+            return null;
         }
 
-        if (isset($token['screen_name'])) {
-            $this->screenName = (string) $token['screen_name'];
+        if (!is_scalar($token[$field])) {
+            throw new InvalidAccessToken("{$field} value must be a scalar");
         }
+
+        return (string) $token[$field];
     }
 
     /**

@@ -6,6 +6,8 @@
 
 namespace SocialConnect\Common;
 
+use SocialConnect\Provider\Exception\InvalidResponse;
+
 /**
  * This file intentionally does not declare strict_types: APIs return some values with different scalar types
  * (for example, numeric identifiers) and PHP should convert them to the types of the entity properties.
@@ -51,13 +53,27 @@ final class ArrayHydrator
      * @param string|callable $keyToOrFn
      * @param mixed $value
      * @param object $targetObject
+     * @throws InvalidResponse
      */
     protected static function hydrationValue(string|callable $keyToOrFn, mixed $value, object $targetObject): void
     {
         if (is_callable($keyToOrFn)) {
             $keyToOrFn($value, $targetObject);
-        } else {
+
+            return;
+        }
+
+        // Some APIs return booleans as strings, PHP converts "false" to true
+        if (is_string($value) && is_bool($targetObject->{$keyToOrFn} ?? null)) {
+            $value = filter_var($value, FILTER_VALIDATE_BOOLEAN);
+        }
+
+        try {
             $targetObject->{$keyToOrFn} = $value;
+        } catch (\TypeError $e) {
+            throw new InvalidResponse(
+                sprintf('API returned unexpected type %s for "%s" field', get_debug_type($value), $keyToOrFn)
+            );
         }
     }
 

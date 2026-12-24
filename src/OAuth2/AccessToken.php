@@ -49,6 +49,10 @@ class AccessToken implements AccessTokenInterface
 
             $this->expires = $token['expires_in'] != 0 ? time() + (int) $token['expires_in'] : 0;
         } elseif (!empty($token['expires'])) {
+            if (!is_numeric($token['expires'])) {
+                throw new InvalidAccessToken('expires value must be an integer');
+            }
+
             // Some providers supply the seconds until expiration rather than
             // the exact timestamp. Take a best guess at which we received.
             $expires = (int) $token['expires'];
@@ -59,17 +63,28 @@ class AccessToken implements AccessTokenInterface
             $this->expires = $expires;
         }
 
-        if (isset($token['user_id'])) {
-            $this->uid = (string) $token['user_id'];
+        $this->uid = self::getOptionalString($token, 'user_id');
+        $this->refreshToken = self::getOptionalString($token, 'refresh_token');
+        $this->email = self::getOptionalString($token, 'email');
+    }
+
+    /**
+     * @param array $token
+     * @param string $field
+     * @return string|null
+     * @throws InvalidAccessToken
+     */
+    private static function getOptionalString(array $token, string $field): ?string
+    {
+        if (!isset($token[$field])) {
+            return null;
         }
 
-        if (isset($token['refresh_token'])) {
-            $this->refreshToken = (string) $token['refresh_token'];
+        if (!is_scalar($token[$field])) {
+            throw new InvalidAccessToken("{$field} value must be a scalar");
         }
 
-        if (isset($token['email'])) {
-            $this->email = (string) $token['email'];
-        }
+        return (string) $token[$field];
     }
 
     /**

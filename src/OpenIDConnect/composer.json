@@ -3,9 +3,9 @@
     "description": "Implementation of OpenId (v1.1 - v2) client specification",
     "type": "library",
     "require": {
-        "php": "^7.4|^8.0",
-        "socialconnect/provider": "^3.0.0",
-        "socialconnect/oauth2": "^3.0.0",
+        "php": "^8.3",
+        "socialconnect/provider": "^4.0",
+        "socialconnect/oauth2": "^4.0",
         "socialconnect/jwx": "^1.0.0"
     },
     "license": "MIT",

@@ -23,9 +23,6 @@ abstract class AbstractTestCase extends \PHPUnit\Framework\TestCase
     {
         $reflection = new ReflectionClass($object);
         $reflectionProperty = $reflection->getProperty($property);
-        if (PHP_VERSION_ID < 80100) {
-            $reflectionProperty->setAccessible(true);
-        }
 
         return $reflectionProperty->getValue($object);
     }
@@ -98,9 +95,6 @@ abstract class AbstractTestCase extends \PHPUnit\Framework\TestCase
         $class = new ReflectionClass($object);
 
         $method = $class->getMethod($name);
-        if (PHP_VERSION_ID < 80100) {
-            $method->setAccessible(true);
-        }
 
         return $method->invokeArgs($object, $params);
     }

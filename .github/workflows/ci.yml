@@ -8,10 +8,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        php-version: ['8.4', '8.5', '8.6']
         composer-opts: ['']
         include:
-          - php-version: '7.4'
+          - php-version: '8.3'
             composer-opts: '--prefer-lowest'
 
     steps:
@@ -29,14 +29,14 @@ jobs:
 
     - name: Run PHPUnit
       run: |
-        if [[ ${{ matrix.php-version }} == '7.4' ]]; then
+        if [[ ${{ matrix.php-version }} == '8.3' ]]; then
           vendor/bin/phpunit -v --debug --coverage-clover=coverage.clover
         else
           vendor/bin/phpunit -v --no-coverage
         fi
 
     - name: Code Coverage Report
-      if: matrix.php-version == '7.4'
+      if: matrix.php-version == '8.3'
       continue-on-error: true
       run: |
         wget https://scrutinizer-ci.com/ocular.phar
@@ -52,7 +52,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '7.4'
+          php-version: '8.3'
           coverage: none
           tools: cs2pr
 

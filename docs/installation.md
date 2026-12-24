@@ -76,7 +76,7 @@ $httpClient = new \SocialConnect\HttpClient\Cache(
     )
 );
 
-$httpStack = new \SocialConnect\Provider\HttpStack(
+$httpStack = new \SocialConnect\Common\HttpStack(
     $httpClient,
     new \SocialConnect\HttpClient\RequestFactory(),
     new \SocialConnect\HttpClient\StreamFactory()
@@ -90,7 +90,7 @@ $httpStack = new \SocialConnect\Provider\HttpStack(
 ```php
 $httpClient = (new \Zelenin\HttpClient\ClientFactory())->create();
 
-$httpStack = new \SocialConnect\Provider\HttpStack(
+$httpStack = new \SocialConnect\Common\HttpStack(
     $httpClient,
     new \Zend\Diactoros\RequestFactory(),
     new \Zend\Diactoros\StreamFactory()
@@ -107,7 +107,7 @@ $httpClient = new \Http\Adapter\Guzzle6\Client(
     new \GuzzleHttp\Client()
 );
 
-$httpStack = new \SocialConnect\Provider\HttpStack(
+$httpStack = new \SocialConnect\Common\HttpStack(
     $httpClient,
     // @todo Where is factories?
     new \SocialConnect\HttpClient\RequestFactory(),
@@ -135,13 +135,6 @@ $configureProviders = [
     ],
 ];
 
-$service = new \SocialConnect\Auth\Service(
-    $httpStack,
-    new \SocialConnect\Provider\Session\Session(),
-    $configureProviders,
-    $collectionFactory
-);
-
 /**
  * By default collection factory is null, in this case Auth\Service will create 
  * a new instance of \SocialConnect\Auth\CollectionFactory
@@ -150,12 +143,15 @@ $service = new \SocialConnect\Auth\Service(
 $collectionFactory = null;
 
 $service = new \SocialConnect\Auth\Service(
-    $httpClient,
+    $httpStack,
     new \SocialConnect\Provider\Session\Session(),
     $configureProviders,
     $collectionFactory
 );
 ```
+
+If the service you need is not in the list of [supported providers](/providers.html), see how to
+[create a custom provider](/custom-provider.html).
 
 ## Write code in your Controller
 

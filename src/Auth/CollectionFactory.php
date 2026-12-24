@@ -55,12 +55,12 @@ class CollectionFactory implements FactoryInterface
     ];
 
     /**
-     * @param array $providers
+     * @param array|null $providers Map of provider's name (case-insensitive) to its class, replaces the built-in providers
      */
     public function __construct(?array $providers = null)
     {
         if ($providers) {
-            $this->providers = $providers;
+            $this->providers = array_change_key_case($providers, CASE_LOWER);
         }
     }
 
@@ -70,7 +70,7 @@ class CollectionFactory implements FactoryInterface
      */
     public function has(string $id): bool
     {
-        return isset($this->providers[$id]);
+        return isset($this->providers[strtolower($id)]);
     }
 
     /**
@@ -106,11 +106,11 @@ class CollectionFactory implements FactoryInterface
     /**
      * Register new provider to Provider's collection
      *
-     * @param string $providerName
+     * @param string $providerName Case-insensitive, an already registered provider with the same name will be replaced
      * @param string $providerClass
      */
     public function register(string $providerName, string $providerClass): void
     {
-        $this->providers[$providerName] = $providerClass;
+        $this->providers[strtolower($providerName)] = $providerClass;
     }
 }

@@ -14,7 +14,7 @@ use SocialConnect\Common\Entity\User;
 
 class Microsoft extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'microsoft';
+    public const string NAME = 'microsoft';
 
     /**
      * {@inheritdoc}

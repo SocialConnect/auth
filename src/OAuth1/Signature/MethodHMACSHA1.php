@@ -28,7 +28,7 @@ class MethodHMACSHA1 extends AbstractSignatureMethod
     {
         $parts = [$consumer->getSecret(), $token->getSecret()];
 
-        $parts = Util::urlencodeRFC3986($parts);
+        $parts = Util::urlencodeArrayRFC3986($parts);
         $key = implode('&', $parts);
 
         return base64_encode(hash_hmac('sha1', $signatureBase, $key, true));

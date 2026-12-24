@@ -16,7 +16,7 @@ use SocialConnect\Common\Entity\User;
 
 class GitHub extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'github';
+    public const string NAME = 'github';
 
     /**
      * @var array

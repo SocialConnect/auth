@@ -15,7 +15,7 @@ use SocialConnect\Common\Entity\User;
 
 class Tumblr extends AbstractProvider
 {
-    const NAME = 'tumblr';
+    public const string NAME = 'tumblr';
 
     /**
      * {@inheritdoc}

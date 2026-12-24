@@ -15,7 +15,7 @@ use SocialConnect\Common\Entity\User;
 
 class MailRu extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'mail-ru';
+    public const string NAME = 'mail-ru';
 
     /**
      * {@inheritdoc}

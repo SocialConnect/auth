@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class Vk extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'vk';
+    public const string NAME = 'vk';
 
     /**
      * {@inheritdoc}

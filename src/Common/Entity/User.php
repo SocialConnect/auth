@@ -9,14 +9,14 @@ namespace SocialConnect\Common\Entity;
 
 class User extends \stdClass
 {
-    const GENDER_MALE = 'male';
-    const GENDER_FEMALE = 'female';
-    const GENDER_OTHER = 'other';
+    public const string GENDER_MALE = 'male';
+    public const string GENDER_FEMALE = 'female';
+    public const string GENDER_OTHER = 'other';
 
     /**
      * Values accepted by setGender()
      */
-    const VALID_GENDERS = [
+    public const array VALID_GENDERS = [
         self::GENDER_MALE,
         self::GENDER_FEMALE,
         self::GENDER_OTHER,

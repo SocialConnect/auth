@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class Discord extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'discord';
+    public const string NAME = 'discord';
 
     /**
      * {@inheritdoc}

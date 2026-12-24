@@ -128,7 +128,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
             )
         ];
 
-        $parts = Util::urlencodeRFC3986($parts);
+        $parts = Util::urlencodeArrayRFC3986($parts);
 
         return implode('&', $parts);
     }

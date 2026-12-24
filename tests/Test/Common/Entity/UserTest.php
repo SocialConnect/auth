@@ -28,7 +28,7 @@ class UserTest extends \PHPUnit\Framework\TestCase
         parent::assertNull($user->getGender());
     }
 
-    public function testDeprecatedConstantsMatchGender(): void
+    public function testSexConstantsMatchGender(): void
     {
         $user = new User();
 

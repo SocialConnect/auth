@@ -37,7 +37,7 @@
     "require-dev": {
         "squizlabs/php_codesniffer": "^3.12",
         "phpunit/phpunit": "^9.6",
-        "socialconnect/http-client": "^1.0",
+        "guzzlehttp/psr7": "^2.0",
         "phpstan/phpstan": "^2.1"
     },
     "autoload": {

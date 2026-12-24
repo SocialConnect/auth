@@ -3,7 +3,7 @@
     "description": "Base interfaces for implementation of Providers (OAuth1/OAuth2/OpenID/OpenConnect)",
     "type": "library",
     "require": {
-        "php": ">=7.1",
+        "php": "^7.4|^8.0",
         "socialconnect/common": "^3.0"
     },
     "license": "MIT",

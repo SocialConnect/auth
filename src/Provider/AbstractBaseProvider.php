@@ -369,7 +369,7 @@ abstract class AbstractBaseProvider
         if ($payload) {
             if ($withPayload) {
                 $payloadAsString = http_build_query($payload);
-                $contentLength = mb_strlen($payloadAsString);
+                $contentLength = (string) strlen($payloadAsString);
 
                 $request = $request
                     ->withHeader('Content-Length', $contentLength)

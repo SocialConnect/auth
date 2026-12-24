@@ -11,6 +11,8 @@ use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use SocialConnect\OpenID\Exception\Unauthorized;
 use SocialConnect\Provider\Exception\InvalidAccessToken;
+use SocialConnect\Provider\Session\Dummy;
+use SocialConnect\Provider\Session\SessionInterface;
 
 class SteamTest extends AbstractProviderTestCase
 {
@@ -69,7 +71,7 @@ class SteamTest extends AbstractProviderTestCase
         $requestedUrls = [];
 
         try {
-            $this->getProvider($this->createHttpClient($requestedUrls))
+            $this->getProvider($this->createHttpClient($requestedUrls), $this->createSession())
                 ->getAccessTokenByRequestParameters($parameters + $this->getCallbackParameters());
 
             parent::fail('Forged callback was accepted');
@@ -112,7 +114,7 @@ class SteamTest extends AbstractProviderTestCase
         $requestedUrls = [];
 
         try {
-            $this->getProvider($this->createHttpClient($requestedUrls))->getAccessTokenByRequestParameters(
+            $this->getProvider($this->createHttpClient($requestedUrls), $this->createSession())->getAccessTokenByRequestParameters(
                 ['openid_claimed_id' => 'https://attacker.example/id'] + $this->getCallbackParameters()
             );
 
@@ -132,7 +134,7 @@ class SteamTest extends AbstractProviderTestCase
 
         $this->expectException(InvalidAccessToken::class);
 
-        $this->getProvider($this->createHttpClient($requestedUrls, $verificationResponse))
+        $this->getProvider($this->createHttpClient($requestedUrls, $verificationResponse), $this->createSession())
             ->getAccessTokenByRequestParameters($this->getCallbackParameters());
     }
 
@@ -147,6 +149,118 @@ class SteamTest extends AbstractProviderTestCase
         ];
     }
 
+    public function testCallbackCannotBeReplayed()
+    {
+        $requestedUrls = [];
+        $provider = $this->getProvider(
+            $this->createHttpClient($requestedUrls, "is_valid:true\n"),
+            $this->createSession()
+        );
+        $parameters = $this->getCallbackParameters();
+
+        parent::assertSame('76561198066894048', $provider->getAccessTokenByRequestParameters($parameters)->getUserId());
+        $requestedUrls = [];
+
+        try {
+            $provider->getAccessTokenByRequestParameters($parameters);
+
+            parent::fail('Callback was accepted twice');
+        } catch (Unauthorized $e) {
+            parent::assertStringContainsString('no started OpenID authorization', $e->getMessage());
+            parent::assertSame([], $requestedUrls);
+        }
+    }
+
+    #[DataProvider('getForeignReturnTo')]
+    public function testCallbackOfAnotherSessionIsRejected(array $parameters)
+    {
+        $requestedUrls = [];
+        $session = $this->createSession();
+        $provider = $this->getProvider($this->createHttpClient($requestedUrls, "is_valid:true\n"), $session);
+
+        try {
+            $provider->getAccessTokenByRequestParameters($parameters + $this->getCallbackParameters());
+
+            parent::fail('Callback of another session was accepted');
+        } catch (Unauthorized $e) {
+            parent::assertStringContainsString('openid_return_to', $e->getMessage());
+        }
+
+        parent::assertSame([], $requestedUrls);
+        parent::assertSame('test-state', $session->get('openid_state'), 'Forged callback must not break the login');
+    }
+
+    public static function getForeignReturnTo(): array
+    {
+        return [
+            'another state' => [['openid_return_to' => 'http://localhost:8000/steam/?state=attacker']],
+            'state only outside of return_to' => [
+                ['openid_return_to' => 'http://localhost:8000/steam/', 'state' => 'test-state'],
+            ],
+            'not a string' => [['openid_return_to' => ['http://localhost:8000/steam/?state=test-state']]],
+        ];
+    }
+
+    /**
+     * @param string $redirectUri
+     * @param array $options
+     * @param string $expectedReturnTo Regular expression
+     */
+    #[DataProvider('getReturnToConfigurations')]
+    public function testReturnToIsTheSameInAuthUrlAndVerification(
+        string $redirectUri,
+        array $options,
+        string $expectedReturnTo
+    ) {
+        $verified = [];
+        $requestedUrls = [];
+        $steam = $this->createHttpClient($requestedUrls, "is_valid:true\n");
+        $httpClient = $this->createStub(ClientInterface::class);
+        $httpClient->method('sendRequest')->willReturnCallback(
+            function (RequestInterface $request) use ($steam, &$verified) {
+                if ($request->getMethod() === 'POST') {
+                    parse_str((string) $request->getBody(), $verified);
+                }
+
+                return $steam->sendRequest($request);
+            }
+        );
+
+        $provider = new \SocialConnect\OpenID\Provider\Steam(
+            $this->getHttpStackMock($httpClient),
+            new Dummy(),
+            ['applicationId' => 'applicationId', 'redirectUri' => $redirectUri, 'options' => $options]
+        );
+
+        parse_str((string) parse_url($provider->makeAuthUrl(), PHP_URL_QUERY), $authParameters);
+        $returnTo = $authParameters['openid_return_to'];
+
+        parent::assertMatchesRegularExpression($expectedReturnTo, $returnTo);
+
+        $provider->getAccessTokenByRequestParameters(
+            ['openid_return_to' => $returnTo] + $this->getCallbackParameters()
+        );
+
+        parent::assertSame($returnTo, $verified['openid_return_to']);
+    }
+
+    public static function getReturnToConfigurations(): array
+    {
+        return [
+            'without query' => ['http://localhost/cb/', [], '~^http://localhost/cb/\?state=[0-9a-f]{32}$~D'],
+            'with query' => ['http://localhost/cb?a=b', [], '~^http://localhost/cb\?a=b&state=[0-9a-f]{32}$~D'],
+            'stateless' => ['http://localhost/cb/', ['stateless' => true], '~^http://localhost/cb/$~D'],
+        ];
+    }
+
+    private function createSession(): SessionInterface
+    {
+        $session = new Dummy();
+        $session->set('openid_state', 'test-state');
+
+        return $session;
+    }
+
     private function getCallbackParameters(): array
     {
         return [
@@ -156,6 +270,7 @@ class SteamTest extends AbstractProviderTestCase
             'openid_signed' => 'signed,op_endpoint,claimed_id,identity,return_to,response_nonce,assoc_handle',
             'openid_claimed_id' => 'https://steamcommunity.com/openid/id/76561198066894048',
             'openid_identity' => 'https://steamcommunity.com/openid/id/76561198066894048',
+            'openid_return_to' => 'http://localhost:8000/steam/?state=test-state',
             'openid_response_nonce' => gmdate('Y-m-d\TH:i:s\Z') . 'test',
             'openid_sig' => 'forged',
         ];

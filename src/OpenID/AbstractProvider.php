@@ -35,20 +35,43 @@ abstract class AbstractProvider extends AbstractBaseProvider
         'assoc_handle',
     ];
 
+    private const string SESSION_STATE_KEY = 'openid_state';
+
     protected int $version;
 
     protected string $loginEntrypoint;
 
     /**
+     * @param string $state
+     * @return string
+     */
+    private function makeReturnToUrl(string $state): string
+    {
+        $url = $this->getRedirectUrl();
+
+        return $url . (str_contains($url, '?') ? '&' : '?') . http_build_query(['state' => $state], '', '&');
+    }
+
+    /**
      * @param bool $immediate
      * @return string
+     * @throws \Exception
      */
     protected function makeAuthUrlV2(bool $immediate): string
     {
+        $returnTo = $this->getRedirectUrl();
+
+        if (!$this->getBoolOption('stateless', false)) {
+            $state = $this->generateState();
+            $this->session->set(self::SESSION_STATE_KEY, $state);
+
+            $returnTo = $this->makeReturnToUrl($state);
+        }
+
         $params = [
             'openid.ns' => 'http://specs.openid.net/auth/2.0',
             'openid.mode' => $immediate ? 'checkid_immediate' : 'checkid_setup',
-            'openid.return_to' => $this->getRedirectUrl(),
+            'openid.return_to' => $returnTo,
             'openid.realm' => $this->getRedirectUrl()
         ];
 
@@ -172,6 +195,36 @@ abstract class AbstractProvider extends AbstractBaseProvider
     }
 
     /**
+     * Check that the assertion was issued for the login started in this session and forget its state,
+     * so the same callback cannot be used twice or opened in another browser
+     *
+     * @param array $requestParameters
+     * @return string Value of return_to that must be covered by the signature
+     * @throws Unauthorized
+     */
+    private function consumeReturnTo(array $requestParameters): string
+    {
+        if ($this->getBoolOption('stateless', false)) {
+            return $this->getRedirectUrl();
+        }
+
+        $state = $this->session->get(self::SESSION_STATE_KEY);
+        if (!is_string($state) || $state === '') {
+            throw new Unauthorized('There is no started OpenID authorization inside Session');
+        }
+
+        $expected = $this->makeReturnToUrl($state);
+        if (!hash_equals($expected, $this->getRequiredRequestParameter($requestParameters, 'openid_return_to'))) {
+            // Keep the state, otherwise a forged callback is able to break the login of the visitor
+            throw new Unauthorized('Unexpected openid_return_to, possible CSRF attack');
+        }
+
+        $this->session->delete(self::SESSION_STATE_KEY);
+
+        return $expected;
+    }
+
+    /**
      * @link http://openid.net/specs/openid-authentication-2_0.html#verification
      *
      * @param array $requestParameters
@@ -192,6 +245,8 @@ abstract class AbstractProvider extends AbstractBaseProvider
         $opEndpoint = $this->getRequiredRequestParameter($requestParameters, 'openid_op_endpoint');
         $identity = $this->getRequiredRequestParameter($requestParameters, 'openid_identity');
 
+        $returnTo = $this->consumeReturnTo($requestParameters);
+
         $params = [
             'openid.assoc_handle' => $this->getRequiredRequestParameter($requestParameters, 'openid_assoc_handle'),
             'openid.signed' => $signed,
@@ -200,7 +255,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
             'openid.op_endpoint' => $opEndpoint,
             'openid.claimed_id' => $this->getRequiredRequestParameter($requestParameters, 'openid_claimed_id'),
             'openid.identity' => $identity,
-            'openid.return_to' => $this->getRedirectUrl(),
+            'openid.return_to' => $returnTo,
             'openid.response_nonce' => $nonce,
             'openid.mode' => 'check_authentication'
         ];

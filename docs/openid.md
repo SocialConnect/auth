@@ -27,3 +27,24 @@ Library has built in support for the following providers:
 | Adapter Unique Name             | API Version  |
 |---------------------------------|--------------|
 | [Steam](/providers.html#steam)  |              |
+
+## Protection against CSRF and replay
+
+`makeAuthUrl()` stores a random `state` in the session and adds it to `openid.return_to`. The callback is accepted only
+once and only in the session that started the login, so both steps must use the same session.
+
+Pass all parameters of the callback, including `openid_return_to`, to `getAccessTokenByRequestParameters()`.
+
+If your application has no sessions, you can disable this check with the `stateless` option:
+
+```php
+'steam' => [
+    'applicationId' => '',
+    'options' => [
+        'stateless' => true,
+    ],
+],
+```
+
+In this mode the library doesn't protect you from login CSRF or from reuse of the callback URL while its nonce is fresh
+(60 seconds), you must do it in your application.

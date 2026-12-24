@@ -6,8 +6,6 @@ namespace SocialConnect\OpenIDConnect\Provider;
 
 use SocialConnect\Common\ArrayHydrator;
 use SocialConnect\Common\Entity\User;
-use SocialConnect\Common\Exception\InvalidArgumentException;
-use SocialConnect\OpenIDConnect\AccessToken;
 use SocialConnect\Provider\AccessTokenInterface;
 use SocialConnect\OpenIDConnect\AbstractProvider;
 use SocialConnect\Common\HttpStack;
@@ -15,13 +13,10 @@ use SocialConnect\Provider\Session\SessionInterface;
 
 class AzureAD extends AbstractProvider
 {
-    const NAME = 'azure-ad';
-    const MS_GRAPH_API = 'https://graph.microsoft.com';
+    public const string NAME = 'azure-ad';
+    public const string MS_GRAPH_API = 'https://graph.microsoft.com';
 
-    /**
-     * @var string
-     */
-    private $baseUri;
+    private readonly string $baseUri;
 
     public function __construct(HttpStack $httpStack, SessionInterface $session, array $parameters)
     {
@@ -37,7 +32,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return $this->baseUri;
     }
@@ -45,7 +40,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return $this->baseUri . 'oauth2/v2.0/authorize';
     }
@@ -53,7 +48,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return $this->baseUri . 'oauth2/v2.0/token';
     }
@@ -61,7 +56,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getOpenIdUrl()
+    public function getOpenIdUrl(): string
     {
         return $this->baseUri . 'v2.0/.well-known/openid-configuration';
     }
@@ -69,7 +64,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -84,23 +79,15 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function extractIdentity(AccessTokenInterface $accessToken)
+    public function extractIdentity(AccessTokenInterface $accessToken): User
     {
-        if (!$accessToken instanceof AccessToken) {
-            throw new InvalidArgumentException(
-                '$accessToken must be instance AccessToken'
-            );
-        }
-
-        $jwt = $accessToken->getJwt();
-
         $hydrator = new ArrayHydrator([
             'sub' => 'id',
             'name' => 'username',
             'email' => 'email'
         ]);
 
-        $user = $hydrator->hydrate(new User(), $jwt->getPayload());
+        $user = $hydrator->hydrate(new User(), $this->getJwtPayload($accessToken));
 
         return $user;
     }
@@ -108,7 +95,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         return $this->extractIdentity($accessToken);
     }
@@ -116,7 +103,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getScopeInline()
+    public function getScopeInline(): string
     {
         return implode(' ', $this->scope);
     }

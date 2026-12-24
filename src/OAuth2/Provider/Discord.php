@@ -13,12 +13,12 @@ use SocialConnect\Common\Entity\User;
 
 class Discord extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'discord';
+    public const string NAME = 'discord';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://discordapp.com/api/';
     }
@@ -26,7 +26,7 @@ class Discord extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://discordapp.com/api/oauth2/authorize';
     }
@@ -34,7 +34,7 @@ class Discord extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://discordapp.com/api/oauth2/token';
     }
@@ -42,7 +42,7 @@ class Discord extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -50,7 +50,7 @@ class Discord extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * @return string
      */
-    public function getScopeInline()
+    public function getScopeInline(): string
     {
         return implode(' ', $this->scope);
     }
@@ -68,7 +68,7 @@ class Discord extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'users/@me', [], $accessToken);
 

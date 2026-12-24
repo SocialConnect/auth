@@ -15,12 +15,12 @@ use SocialConnect\Common\Entity\User;
 
 class Tumblr extends AbstractProvider
 {
-    const NAME = 'tumblr';
+    public const string NAME = 'tumblr';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.tumblr.com/v2/';
     }
@@ -28,7 +28,7 @@ class Tumblr extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://www.tumblr.com/oauth/authorize';
     }
@@ -36,7 +36,7 @@ class Tumblr extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://www.tumblr.com/oauth/request_token';
     }
@@ -44,7 +44,7 @@ class Tumblr extends AbstractProvider
     /**
      * @return string
      */
-    public function getRequestTokenAccessUri()
+    public function getRequestTokenAccessUri(): string
     {
         return 'https://www.tumblr.com/oauth/access_token';
     }
@@ -53,7 +53,7 @@ class Tumblr extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -61,9 +61,9 @@ class Tumblr extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
-        $this->consumerToken = $accessToken;
+        $this->useAccessToken($accessToken);
 
         $result = $this->request(
             'GET',

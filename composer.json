@@ -38,7 +38,7 @@
         "squizlabs/php_codesniffer": "^3.12",
         "phpunit/phpunit": "^12.5",
         "guzzlehttp/psr7": "^2.0 || ^3.0",
-        "phpstan/phpstan": "^2.1"
+        "phpstan/phpstan": "^2.4.1"
     },
     "autoload": {
         "psr-4": {

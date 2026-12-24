@@ -12,15 +12,9 @@ use SocialConnect\Provider\Exception\InvalidAccessToken;
 
 class AccessToken extends \SocialConnect\OAuth2\AccessToken
 {
-    /**
-     * @var JWT
-     */
-    protected $jwt;
+    protected ?JWT $jwt = null;
 
-    /**
-     * @var string
-     */
-    protected $idToken;
+    protected readonly string $idToken;
 
     /**
      * @param array $token
@@ -34,13 +28,17 @@ class AccessToken extends \SocialConnect\OAuth2\AccessToken
             throw new InvalidAccessToken('id_token does not exist inside AccessToken');
         }
 
+        if (!is_string($token['id_token'])) {
+            throw new InvalidAccessToken('id_token value must be a string');
+        }
+
         $this->idToken = $token['id_token'];
     }
 
     /**
-     * @return JWT
+     * @return JWT|null
      */
-    public function getJwt()
+    public function getJwt(): ?JWT
     {
         return $this->jwt;
     }
@@ -48,7 +46,7 @@ class AccessToken extends \SocialConnect\OAuth2\AccessToken
     /**
      * @param JWT $jwt
      */
-    public function setJwt(JWT $jwt)
+    public function setJwt(JWT $jwt): void
     {
         $payload = $jwt->getPayload();
 
@@ -62,7 +60,7 @@ class AccessToken extends \SocialConnect\OAuth2\AccessToken
     /**
      * @return string
      */
-    public function getIdToken()
+    public function getIdToken(): string
     {
         return $this->idToken;
     }

@@ -16,7 +16,7 @@ class MethodHMACSHA1 extends AbstractSignatureMethod
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): string
     {
         return 'HMAC-SHA1';
     }
@@ -24,11 +24,11 @@ class MethodHMACSHA1 extends AbstractSignatureMethod
     /**
      * {@inheritDoc}
      */
-    public function buildSignature(string $signatureBase, Consumer $consumer, Token $token)
+    public function buildSignature(string $signatureBase, Consumer $consumer, Token $token): string
     {
         $parts = [$consumer->getSecret(), $token->getSecret()];
 
-        $parts = Util::urlencodeRFC3986($parts);
+        $parts = Util::urlencodeArrayRFC3986($parts);
         $key = implode('&', $parts);
 
         return base64_encode(hash_hmac('sha1', $signatureBase, $key, true));

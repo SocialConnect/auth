@@ -13,24 +13,24 @@ use SocialConnect\Common\Entity\User;
 
 class Facebook extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'facebook';
+    public const string NAME = 'facebook';
 
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://graph.facebook.com/v3.3/';
     }
 
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://www.facebook.com/dialog/oauth';
     }
 
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://graph.facebook.com/oauth/access_token';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -38,7 +38,7 @@ class Facebook extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $query = [];
 

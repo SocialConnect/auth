@@ -14,16 +14,16 @@ interface SessionInterface
      *
      * @return mixed
      */
-    public function get($key);
+    public function get(string $key): mixed;
 
     /**
      * @param string $key
      * @param mixed $value
      */
-    public function set($key, $value);
+    public function set(string $key, mixed $value): void;
 
     /**
      * @param string $key
      */
-    public function delete($key);
+    public function delete(string $key): void;
 }

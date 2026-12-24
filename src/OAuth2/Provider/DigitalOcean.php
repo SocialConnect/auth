@@ -13,12 +13,12 @@ use SocialConnect\Common\Entity\User;
 
 class DigitalOcean extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'digital-ocean';
+    public const string NAME = 'digital-ocean';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.digitalocean.com/v2/';
     }
@@ -26,7 +26,7 @@ class DigitalOcean extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://cloud.digitalocean.com/v1/oauth/authorize';
     }
@@ -34,7 +34,7 @@ class DigitalOcean extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://cloud.digitalocean.com/v1/oauth/token';
     }
@@ -42,7 +42,7 @@ class DigitalOcean extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -50,7 +50,7 @@ class DigitalOcean extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'account', [], $accessToken);
 

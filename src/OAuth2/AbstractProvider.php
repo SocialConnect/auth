@@ -23,7 +23,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
      *
      * @var string
      */
-    protected $requestHttpMethod = 'POST';
+    protected string $requestHttpMethod = 'POST';
 
     protected bool $pkce = false;
 
@@ -32,12 +32,12 @@ abstract class AbstractProvider extends AbstractBaseProvider
     /**
      * @return string
      */
-    abstract public function getAuthorizeUri();
+    abstract public function getAuthorizeUri(): string;
 
     /**
      * @return string
      */
-    abstract public function getRequestTokenUri();
+    abstract public function getRequestTokenUri(): string;
 
     /**
      * {@inheritdoc}
@@ -74,7 +74,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
         return rtrim(strtr(base64_encode($randomBytes), '+/', '-_'), '=');
     }
 
-    private function generatePKCECodeChallenge(string $codeVerifier)
+    private function generatePKCECodeChallenge(string $codeVerifier): string
     {
         $hash = hash('sha256', $codeVerifier, true);
         return rtrim(strtr(base64_encode($hash), '+/', '-_'), '=');
@@ -108,7 +108,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
      * @return AccessToken
      * @throws InvalidAccessToken
      */
-    public function parseToken(string $body)
+    public function parseToken(string $body): AccessToken
     {
         if (empty($body)) {
             throw new InvalidAccessToken('Provider response with empty body');
@@ -221,7 +221,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
      * @throws UnknownState
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
-    public function getAccessTokenByRequestParameters(array $requestParameters)
+    public function getAccessTokenByRequestParameters(array $requestParameters): AccessToken
     {
         if (isset($requestParameters['error']) && $requestParameters['error'] === 'access_denied') {
             throw new Unauthorized();
@@ -256,7 +256,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
     /**
      * {@inheritDoc}
      */
-    public function createAccessToken(array $information)
+    public function createAccessToken(array $information): AccessToken
     {
         return new AccessToken($information);
     }

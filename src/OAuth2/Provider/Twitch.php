@@ -13,12 +13,12 @@ use SocialConnect\Common\Entity\User;
 
 class Twitch extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'twitch';
+    public const string NAME = 'twitch';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.twitch.tv/kraken/';
     }
@@ -26,7 +26,7 @@ class Twitch extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://api.twitch.tv/kraken/oauth2/authorize';
     }
@@ -34,7 +34,7 @@ class Twitch extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://api.twitch.tv/kraken/oauth2/token';
     }
@@ -42,7 +42,7 @@ class Twitch extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -50,7 +50,7 @@ class Twitch extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * @return string
      */
-    public function getScopeInline()
+    public function getScopeInline(): string
     {
         // @link https://github.com/justintv/Twitch-API/blob/master/authentication.md#scopes
         return implode('+', $this->scope);
@@ -69,7 +69,7 @@ class Twitch extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'user', [], $accessToken);
 

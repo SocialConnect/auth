@@ -12,13 +12,11 @@ use SocialConnect\OAuth1;
 use SocialConnect\OAuth2;
 use SocialConnect\OpenID;
 use SocialConnect\OpenIDConnect;
+use SocialConnect\Provider\AbstractBaseProvider;
 
 class CollectionFactory implements FactoryInterface
 {
-    /**
-     * @var array
-     */
-    protected $providers = [
+    protected array $providers = [
         // OAuth1
         OAuth2\Provider\Twitter::NAME       => OAuth2\Provider\Twitter::class,
         OAuth1\Provider\Tumblr::NAME        => OAuth1\Provider\Tumblr::class,
@@ -70,7 +68,7 @@ class CollectionFactory implements FactoryInterface
      * @param string $id
      * @return bool
      */
-    public function has($id)
+    public function has(string $id): bool
     {
         return isset($this->providers[$id]);
     }
@@ -81,7 +79,7 @@ class CollectionFactory implements FactoryInterface
      * @param Service $service
      * @return \SocialConnect\Provider\AbstractBaseProvider
      */
-    public function factory($id, array $parameters, Service $service)
+    public function factory(string $id, array $parameters, Service $service): AbstractBaseProvider
     {
         $id = strtolower($id);
 
@@ -111,7 +109,7 @@ class CollectionFactory implements FactoryInterface
      * @param string $providerName
      * @param string $providerClass
      */
-    public function register(string $providerName, string $providerClass)
+    public function register(string $providerName, string $providerClass): void
     {
         $this->providers[$providerName] = $providerClass;
     }

@@ -14,24 +14,24 @@ use SocialConnect\Common\Entity\User;
 
 class Reddit extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'reddit';
+    public const string NAME = 'reddit';
 
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://oauth.reddit.com/api/v1/';
     }
 
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://www.reddit.com/api/v1/authorize';
     }
 
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://www.reddit.com/api/v1/access_token';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -67,7 +67,7 @@ class Reddit extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'me.json', [], $accessToken);
 

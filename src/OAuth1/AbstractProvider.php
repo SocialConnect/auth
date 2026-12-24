@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace SocialConnect\OAuth1;
 
 use Psr\Http\Message\ResponseInterface;
+use SocialConnect\Common\Exception\InvalidArgumentException;
 use SocialConnect\Common\Exception\Unsupported;
 use SocialConnect\Common\HttpStack;
 use SocialConnect\OAuth1\Exception\Unauthorized;
@@ -15,7 +16,6 @@ use SocialConnect\OAuth1\Exception\UnknownAuthorization;
 use SocialConnect\OAuth1\Signature\AbstractSignatureMethod;
 use SocialConnect\Provider\AbstractBaseProvider;
 use SocialConnect\Provider\AccessTokenInterface;
-use SocialConnect\Provider\Consumer;
 use SocialConnect\Provider\Exception\InvalidAccessToken;
 use SocialConnect\Provider\Exception\InvalidResponse;
 use SocialConnect\OAuth1\Exception\InvalidRequestToken;
@@ -24,35 +24,13 @@ use SocialConnect\Provider\Session\SessionInterface;
 
 abstract class AbstractProvider extends AbstractBaseProvider
 {
-    /**
-     * @var string
-     */
-    protected $oauth1Version = '1.0a';
+    protected string $oauth1Version = '1.0a';
 
-    /**
-     * @var string
-     */
-    protected $requestTokenMethod = 'POST';
+    protected string $requestTokenMethod = 'POST';
 
-    /**
-     * @var Consumer
-     */
-    protected $consumer;
+    protected Token $consumerToken;
 
-    /**
-     * @var Token
-     */
-    protected $consumerToken;
-
-    /**
-     * @var array
-     */
-    protected $scope = [];
-
-    /**
-     * @var AbstractSignatureMethod
-     */
-    protected $signature;
+    protected AbstractSignatureMethod $signature;
 
     /**
      * {@inheritDoc}
@@ -68,17 +46,17 @@ abstract class AbstractProvider extends AbstractBaseProvider
     /**
      * @return string
      */
-    abstract public function getAuthorizeUri();
+    abstract public function getAuthorizeUri(): string;
 
     /**
      * @return string
      */
-    abstract public function getRequestTokenUri();
+    abstract public function getRequestTokenUri(): string;
 
     /**
      * @return string
      */
-    abstract public function getRequestTokenAccessUri();
+    abstract public function getRequestTokenAccessUri(): string;
 
     /**
      * @return Token
@@ -86,7 +64,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
      * @throws InvalidResponse
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
-    protected function requestAuthToken()
+    protected function requestAuthToken(): Token
     {
         $parameters = [];
 
@@ -115,19 +93,19 @@ abstract class AbstractProvider extends AbstractBaseProvider
     /**
      * Parse Token from response's $body
      *
-     * @param string|boolean $body
+     * @param string $body
      * @return Token
      * @throws InvalidRequestToken
      * @throws InvalidResponse
      */
-    public function parseToken($body)
+    public function parseToken(string $body): Token
     {
         if (empty($body)) {
             throw new InvalidResponse('Provider response with empty body');
         }
 
         parse_str($body, $token);
-        if (!isset($token['oauth_token']) || !isset($token['oauth_token_secret'])) {
+        if (!is_string($token['oauth_token'] ?? null) || !is_string($token['oauth_token_secret'] ?? null)) {
             throw new InvalidRequestToken;
         }
 
@@ -150,12 +128,28 @@ abstract class AbstractProvider extends AbstractBaseProvider
             )
         ];
 
-        $parts = Util::urlencodeRFC3986($parts);
+        $parts = Util::urlencodeArrayRFC3986($parts);
 
         return implode('&', $parts);
     }
 
-    public function authorizationHeader(array $query)
+    /**
+     * Sign next requests with the secret of $accessToken
+     *
+     * @throws InvalidArgumentException when it's not an OAuth1 token
+     */
+    protected function useAccessToken(AccessTokenInterface $accessToken): void
+    {
+        if (!$accessToken instanceof Token) {
+            throw new InvalidArgumentException(
+                '$accessToken must be instance of ' . Token::class
+            );
+        }
+
+        $this->consumerToken = $accessToken;
+    }
+
+    public function authorizationHeader(array $query): string
     {
         ksort($query);
 
@@ -203,7 +197,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
      * @throws \Psr\Http\Client\ClientExceptionInterface
      * @throws \Exception
      */
-    protected function oauthRequest($uri, $method = 'GET', array $query = [], ?array $payload = null, array $headers = []): ResponseInterface
+    protected function oauthRequest(string $uri, string $method = 'GET', array $query = [], ?array $payload = null, array $headers = []): ResponseInterface
     {
         $headers = array_merge([
             'Accept' => 'application/json'
@@ -257,7 +251,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
      * @throws UnknownAuthorization
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
-    public function getAccessTokenByRequestParameters(array $requestParameters)
+    public function getAccessTokenByRequestParameters(array $requestParameters): AccessToken
     {
         $token = $this->session->get('oauth1_request_token');
         if (!$token) {
@@ -279,7 +273,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
      * @return AccessToken
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
-    public function getAccessToken(Token $token, string $oauthVerifier)
+    public function getAccessToken(Token $token, string $oauthVerifier): AccessToken
     {
         $this->consumerToken = $token;
 
@@ -306,7 +300,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
      * @throws InvalidAccessToken
      * @throws InvalidResponse
      */
-    public function parseAccessToken(string $body)
+    public function parseAccessToken(string $body): AccessToken
     {
         if (empty($body)) {
             throw new InvalidResponse('Provider response with empty body');
@@ -324,31 +318,15 @@ abstract class AbstractProvider extends AbstractBaseProvider
     /**
      * {@inheritDoc}
      */
-    public function createAccessToken(array $information)
+    public function createAccessToken(array $information): AccessToken
     {
         throw new Unsupported('It\'s usefull to use this method for OAuth1, are you sure?');
     }
 
     /**
-     * @return array
-     */
-    public function getScope()
-    {
-        return $this->scope;
-    }
-
-    /**
-     * @param array $scope
-     */
-    public function setScope(array $scope)
-    {
-        $this->scope = $scope;
-    }
-
-    /**
      * @param Token $token
      */
-    public function setConsumerToken(Token $token)
+    public function setConsumerToken(Token $token): void
     {
         $this->consumerToken = $token;
     }
@@ -356,7 +334,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
     /**
      * @return \SocialConnect\OAuth1\Token
      */
-    public function getConsumerToken()
+    public function getConsumerToken(): Token
     {
         return $this->consumerToken;
     }

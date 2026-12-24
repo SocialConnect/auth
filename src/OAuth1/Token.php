@@ -9,21 +9,15 @@ namespace SocialConnect\OAuth1;
 
 class Token
 {
-    /**
-     * @var string
-     */
-    protected $key;
+    protected readonly string $key;
 
-    /**
-     * @var string
-     */
-    protected $secret;
+    protected readonly string $secret;
 
     /**
      * @param string $key
      * @param string $secret
      */
-    public function __construct($key, $secret)
+    public function __construct(string $key, string $secret)
     {
         $this->key = $key;
         $this->secret = $secret;
@@ -35,7 +29,7 @@ class Token
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         return sprintf(
             "oauth_token=%s&oauth_token_secret=%s",
@@ -47,7 +41,7 @@ class Token
     /**
      * @return string
      */
-    public function getKey()
+    public function getKey(): string
     {
         return $this->key;
     }
@@ -55,7 +49,7 @@ class Token
     /**
      * @return string
      */
-    public function getSecret()
+    public function getSecret(): string
     {
         return $this->secret;
     }

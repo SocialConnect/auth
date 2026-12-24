@@ -9,20 +9,18 @@ declare(strict_types=1);
 namespace SocialConnect\OpenIDConnect\Provider;
 
 use SocialConnect\Common\ArrayHydrator;
-use SocialConnect\Common\Exception\InvalidArgumentException;
-use SocialConnect\OpenIDConnect\AccessToken;
 use SocialConnect\Provider\AccessTokenInterface;
 use SocialConnect\OpenIDConnect\AbstractProvider;
 use SocialConnect\Common\Entity\User;
 
 class Google extends AbstractProvider
 {
-    const NAME = 'google';
+    public const string NAME = 'google';
 
     /**
      * {@inheritdoc}
      */
-    public function getOpenIdUrl()
+    public function getOpenIdUrl(): string
     {
         return 'https://accounts.google.com/.well-known/openid-configuration';
     }
@@ -30,7 +28,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://www.googleapis.com/';
     }
@@ -38,7 +36,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://accounts.google.com/o/oauth2/auth';
     }
@@ -46,7 +44,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://accounts.google.com/o/oauth2/token';
     }
@@ -54,7 +52,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -62,16 +60,8 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function extractIdentity(AccessTokenInterface $accessToken)
+    public function extractIdentity(AccessTokenInterface $accessToken): User
     {
-        if (!$accessToken instanceof AccessToken) {
-            throw new InvalidArgumentException(
-                '$accessToken must be instance AccessToken'
-            );
-        }
-
-        $jwt = $accessToken->getJwt();
-
         $hydrator = new ArrayHydrator([
             'sub' => 'id',
             'email' => 'email',
@@ -83,7 +73,7 @@ class Google extends AbstractProvider
         ]);
 
         /** @var User $user */
-        $user = $hydrator->hydrate(new User(), $jwt->getPayload());
+        $user = $hydrator->hydrate(new User(), $this->getJwtPayload($accessToken));
 
         return $user;
     }
@@ -91,7 +81,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'oauth2/v1/userinfo', [], $accessToken);
 
@@ -114,7 +104,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getScopeInline()
+    public function getScopeInline(): string
     {
         return implode(' ', $this->scope);
     }

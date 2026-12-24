@@ -11,16 +11,13 @@ use Psr\Http\Message\ResponseInterface;
 
 class InvalidResponse extends \SocialConnect\Common\Exception
 {
-    /**
-     * @var ResponseInterface|null
-     */
-    protected $response;
+    protected readonly ?ResponseInterface $response;
 
     /**
      * @param string $message
      * @param ResponseInterface|null $response
      */
-    public function __construct($message = 'API bad response', ?ResponseInterface $response = null)
+    public function __construct(string $message = 'API bad response', ?ResponseInterface $response = null)
     {
         parent::__construct($message);
 
@@ -32,7 +29,7 @@ class InvalidResponse extends \SocialConnect\Common\Exception
      *
      * @return ResponseInterface|null
      */
-    public function getResponse()
+    public function getResponse(): ?ResponseInterface
     {
         return $this->response;
     }

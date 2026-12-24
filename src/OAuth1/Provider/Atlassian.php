@@ -18,17 +18,14 @@ use SocialConnect\Provider\Session\SessionInterface;
 
 class Atlassian extends AbstractProvider
 {
-    const NAME = 'atlassian';
+    public const string NAME = 'atlassian';
 
-    /**
-     * @var string The Base-URI of the Atlassian instance
-     */
-    private $baseUri;
+    private string $baseUri;
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return $this->baseUri;
     }
@@ -36,7 +33,7 @@ class Atlassian extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return $this->getBaseUri() . '/plugins/servlet/oauth/authorize';
     }
@@ -44,7 +41,7 @@ class Atlassian extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return $this->getBaseUri() . '/plugins/servlet/oauth/request-token';
     }
@@ -52,7 +49,7 @@ class Atlassian extends AbstractProvider
     /**
      * @return string
      */
-    public function getRequestTokenAccessUri()
+    public function getRequestTokenAccessUri(): string
     {
         return $this->getBaseUri() . '/plugins/servlet/oauth/access-token';
     }
@@ -61,7 +58,7 @@ class Atlassian extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -102,13 +99,13 @@ class Atlassian extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
-        $this->consumerToken = $accessToken;
+        $this->useAccessToken($accessToken);
 
         $parameters = [
             'oauth_consumer_key' => $this->consumer->getKey(),
-            'oauth_token' => $this->consumerToken->getToken(),
+            'oauth_token' => $accessToken->getToken(),
         ];
 
         $response = $this->oauthRequest(

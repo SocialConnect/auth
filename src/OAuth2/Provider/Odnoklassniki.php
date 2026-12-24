@@ -17,12 +17,12 @@ use SocialConnect\Common\Entity\User;
  */
 class Odnoklassniki extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'odnoklassniki';
+    public const string NAME = 'odnoklassniki';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.ok.ru/api/';
     }
@@ -30,7 +30,7 @@ class Odnoklassniki extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'http://connect.ok.ru/oauth/authorize';
     }
@@ -38,7 +38,7 @@ class Odnoklassniki extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'http://api.odnoklassniki.ru/oauth/token.do';
     }
@@ -46,7 +46,7 @@ class Odnoklassniki extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -58,7 +58,7 @@ class Odnoklassniki extends \SocialConnect\OAuth2\AbstractProvider
      * @param AccessTokenInterface $accessToken
      * @return string
      */
-    protected function makeSecureSignature(array $requestParameters, AccessTokenInterface $accessToken)
+    protected function makeSecureSignature(array $requestParameters, AccessTokenInterface $accessToken): string
     {
         ksort($requestParameters);
 
@@ -78,7 +78,7 @@ class Odnoklassniki extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $parameters = [
             'application_key' => $this->consumer->getPublic(),

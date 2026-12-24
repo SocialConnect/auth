@@ -15,12 +15,12 @@ use SocialConnect\Common\Entity\User;
 
 class MailRu extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'mail-ru';
+    public const string NAME = 'mail-ru';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://appsmail.ru/platform/api';
     }
@@ -28,7 +28,7 @@ class MailRu extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://connect.mail.ru/oauth/authorize';
     }
@@ -36,7 +36,7 @@ class MailRu extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://connect.mail.ru/oauth/token';
     }
@@ -44,7 +44,7 @@ class MailRu extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -52,14 +52,14 @@ class MailRu extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function parseToken(string $body)
+    public function parseToken(string $body): AccessToken
     {
         if (empty($body)) {
             throw new InvalidAccessToken('Provider response with empty body');
         }
 
         $result = json_decode($body, true);
-        if ($result) {
+        if (is_array($result) && $result) {
             $token = new AccessToken($result);
             $token->setUserId((string) $result['x_mailru_vid']);
 
@@ -75,7 +75,7 @@ class MailRu extends \SocialConnect\OAuth2\AbstractProvider
      * @param array $requestParameters
      * @return string
      */
-    protected function makeSecureSignature(array $requestParameters)
+    protected function makeSecureSignature(array $requestParameters): string
     {
         ksort($requestParameters);
 
@@ -106,7 +106,7 @@ class MailRu extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $query = [
             'method' => 'users.getInfo',

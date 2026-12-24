@@ -13,12 +13,12 @@ use SocialConnect\Common\Entity\User;
 
 class Yandex extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'yandex';
+    public const string NAME = 'yandex';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://login.yandex.ru/';
     }
@@ -26,7 +26,7 @@ class Yandex extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://oauth.yandex.ru/authorize';
     }
@@ -34,7 +34,7 @@ class Yandex extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://oauth.yandex.ru/token';
     }
@@ -42,7 +42,7 @@ class Yandex extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -62,7 +62,7 @@ class Yandex extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $result = $this->request('GET', 'info', [], $accessToken);
 

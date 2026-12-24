@@ -14,12 +14,12 @@ use SocialConnect\Common\Entity\User;
 
 class LinkedIn extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'linkedin';
+    public const string NAME = 'linkedin';
 
     /**
      * @var array
      */
-    protected $options = [
+    protected array $options = [
         /**
          * It's needed additional API call to fetch email, by default it's disabled
          */
@@ -29,7 +29,7 @@ class LinkedIn extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.linkedin.com/v2/';
     }
@@ -37,7 +37,7 @@ class LinkedIn extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://www.linkedin.com/oauth/v2/authorization';
     }
@@ -45,7 +45,7 @@ class LinkedIn extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://www.linkedin.com/oauth/v2/accessToken';
     }
@@ -53,7 +53,7 @@ class LinkedIn extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -70,7 +70,7 @@ class LinkedIn extends \SocialConnect\OAuth2\AbstractProvider
         }
     }
 
-    protected function fetchPrimaryEmail(AccessTokenInterface $accessToken, User $user)
+    protected function fetchPrimaryEmail(AccessTokenInterface $accessToken, User $user): void
     {
         $response = $this->request(
             'GET',
@@ -95,7 +95,7 @@ class LinkedIn extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $query = [];
 

@@ -14,12 +14,12 @@ use SocialConnect\Common\Entity\User;
 
 class Slack extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'slack';
+    public const string NAME = 'slack';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://slack.com/';
     }
@@ -27,7 +27,7 @@ class Slack extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://slack.com/oauth/authorize';
     }
@@ -35,7 +35,7 @@ class Slack extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://slack.com/api/oauth.access';
     }
@@ -43,7 +43,7 @@ class Slack extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -61,7 +61,7 @@ class Slack extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'api/users.identity', [], $accessToken);
 

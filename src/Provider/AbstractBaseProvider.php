@@ -12,6 +12,7 @@ use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use SocialConnect\Provider\Exception\InvalidProviderConfiguration;
+use SocialConnect\Common\Entity\User;
 use SocialConnect\Common\HttpStack;
 use SocialConnect\Provider\Exception\InvalidRequest;
 use SocialConnect\Provider\Exception\InvalidResponse;
@@ -19,35 +20,17 @@ use SocialConnect\Provider\Session\SessionInterface;
 
 abstract class AbstractBaseProvider
 {
-    /**
-     * @var Consumer
-     */
-    protected $consumer;
+    protected readonly Consumer $consumer;
 
-    /**
-     * @var array
-     */
-    protected $scope = [];
+    protected array $scope = [];
 
-    /**
-     * @var HttpStack
-     */
-    protected $httpStack;
+    protected readonly HttpStack $httpStack;
 
-    /**
-     * @var string
-     */
-    protected $redirectUri;
+    protected string $redirectUri;
 
-    /**
-     * @var SessionInterface
-     */
-    protected $session;
+    protected readonly SessionInterface $session;
 
-    /**
-     * @var array
-     */
-    protected $options = [];
+    protected array $options = [];
 
     /**
      * @param HttpStack $httpStack
@@ -125,7 +108,7 @@ abstract class AbstractBaseProvider
      * @param bool $default
      * @return bool
      */
-    public function getBoolOption($key, $default): bool
+    public function getBoolOption(string $key, bool $default): bool
     {
         if (array_key_exists($key, $this->options)) {
             return (bool) $this->options[$key];
@@ -139,7 +122,7 @@ abstract class AbstractBaseProvider
      * @param array $default
      * @return array
      */
-    public function getArrayOption($key, array $default = []): array
+    public function getArrayOption(string $key, array $default = []): array
     {
         if (array_key_exists($key, $this->options)) {
             return (array) $this->options[$key];
@@ -169,20 +152,20 @@ abstract class AbstractBaseProvider
     /**
      * @return string
      */
-    abstract public function getBaseUri();
+    abstract public function getBaseUri(): string;
 
     /**
      * Return Provider's name
      *
      * @return string
      */
-    abstract public function getName();
+    abstract public function getName(): string;
 
     /**
      * @param array $requestParameters
      * @return \SocialConnect\Provider\AccessTokenInterface
      */
-    abstract public function getAccessTokenByRequestParameters(array $requestParameters);
+    abstract public function getAccessTokenByRequestParameters(array $requestParameters): AccessTokenInterface;
 
     /**
      * @return string
@@ -195,9 +178,9 @@ abstract class AbstractBaseProvider
      * and use this method to instance new token
      *
      * @param array $information
-     * @return mixed
+     * @return AccessTokenInterface
      */
-    abstract public function createAccessToken(array $information);
+    abstract public function createAccessToken(array $information): AccessTokenInterface;
 
     /**
      * Get current user identity from social network by $accessToken
@@ -208,7 +191,7 @@ abstract class AbstractBaseProvider
      * @throws \Psr\Http\Client\ClientExceptionInterface
      * @throws \SocialConnect\Provider\Exception\InvalidResponse
      */
-    abstract public function getIdentity(AccessTokenInterface $accessToken);
+    abstract public function getIdentity(AccessTokenInterface $accessToken): User;
 
     /**
      * @param RequestInterface $request
@@ -239,7 +222,7 @@ abstract class AbstractBaseProvider
     protected function hydrateResponse(ResponseInterface $response): array
     {
         $result = json_decode($response->getBody()->getContents(), true);
-        if (!$result) {
+        if (!is_array($result) || !$result) {
             throw new InvalidResponse(
                 'API response is not a valid JSON object',
                 $response
@@ -274,7 +257,7 @@ abstract class AbstractBaseProvider
      * @return array
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
-    public function request(string $method, string $url, array $query, ?AccessTokenInterface $accessToken = null, ?array $payload = null)
+    public function request(string $method, string $url, array $query, ?AccessTokenInterface $accessToken = null, ?array $payload = null): array
     {
         $headers = [];
 
@@ -304,7 +287,7 @@ abstract class AbstractBaseProvider
     /**
      * @return array
      */
-    public function getScope()
+    public function getScope(): array
     {
         return $this->scope;
     }
@@ -312,7 +295,7 @@ abstract class AbstractBaseProvider
     /**
      * @param array $scope
      */
-    public function setScope(array $scope)
+    public function setScope(array $scope): void
     {
         $this->scope = $scope;
     }
@@ -320,7 +303,7 @@ abstract class AbstractBaseProvider
     /**
      * @return string
      */
-    public function getScopeInline()
+    public function getScopeInline(): string
     {
         return implode(',', $this->scope);
     }
@@ -328,7 +311,7 @@ abstract class AbstractBaseProvider
     /**
      * @return \SocialConnect\Provider\Consumer
      */
-    public function getConsumer()
+    public function getConsumer(): Consumer
     {
         return $this->consumer;
     }
@@ -362,7 +345,7 @@ abstract class AbstractBaseProvider
         if (!$request->hasHeader('User-Agent')) {
             $request = $request->withHeader(
                 'User-Agent',
-                'SocialConnect\Auth (https://github.com/SocialConnect/auth) v3'
+                'SocialConnect\Auth (https://github.com/SocialConnect/auth) v4'
             );
         }
 

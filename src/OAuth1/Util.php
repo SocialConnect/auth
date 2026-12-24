@@ -9,29 +9,22 @@ namespace SocialConnect\OAuth1;
 
 class Util
 {
-    /**
-     * @param mixed $input
-     * @return array|string
-     */
-    public static function urlencodeRFC3986($input)
+    public static function urlencodeRFC3986(string|int|float $input): string
     {
-        if (is_int($input)) {
-            return (string) $input;
-        }
+        return rawurlencode((string) $input);
+    }
 
-        if (is_array($input)) {
-            return array_map(array(
-                __NAMESPACE__ . '\Util',
-                'urlencodeRFC3986'
-            ), $input);
-        }
-
-        if (is_scalar($input)) {
-            return rawurlencode($input);
-        }
-
-        $type = gettype($input);
-        throw new \InvalidArgumentException("Unsupported type: {$type}");
+    /**
+     * Encode all values of the array recursively, keys are preserved as is
+     */
+    public static function urlencodeArrayRFC3986(array $input): array
+    {
+        return array_map(
+            static fn (array|string|int|float $value): array|string => is_array($value)
+                ? self::urlencodeArrayRFC3986($value)
+                : self::urlencodeRFC3986($value),
+            $input
+        );
     }
 
     /**
@@ -42,7 +35,7 @@ class Util
      * @param string $string
      * @return string
      */
-    public static function urldecodeRFC3986($string)
+    public static function urldecodeRFC3986(string $string): string
     {
         return urldecode($string);
     }
@@ -51,14 +44,14 @@ class Util
      * @param array $params
      * @return string
      */
-    public static function buildHttpQuery(array $params)
+    public static function buildHttpQuery(array $params): string
     {
         if (!$params) {
             return '';
         }
 
-        $keys   = self::urlencodeRFC3986(array_keys($params));
-        $values = self::urlencodeRFC3986(array_values($params));
+        $keys   = self::urlencodeArrayRFC3986(array_keys($params));
+        $values = self::urlencodeArrayRFC3986(array_values($params));
         $params = array_combine($keys, $values);
 
         // Parameters are sorted by name, using lexicographical byte value ordering.

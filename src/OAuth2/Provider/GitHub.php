@@ -16,12 +16,12 @@ use SocialConnect\Common\Entity\User;
 
 class GitHub extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'github';
+    public const string NAME = 'github';
 
     /**
      * @var array
      */
-    protected $options = [
+    protected array $options = [
         /**
          * GitHub store only unverified and public email inside User
          * It's not possible to fetch user with email in GraphQL (new api)
@@ -32,22 +32,22 @@ class GitHub extends \SocialConnect\OAuth2\AbstractProvider
         'fetch_emails' => false
     ];
 
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.github.com/';
     }
 
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://github.com/login/oauth/authorize';
     }
 
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://github.com/login/oauth/access_token';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -55,7 +55,7 @@ class GitHub extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function parseToken(string $body)
+    public function parseToken(string $body): AccessToken
     {
         if (empty($body)) {
             throw new InvalidAccessToken('Provider response with empty body');
@@ -83,7 +83,7 @@ class GitHub extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'user', [], $accessToken);
 
@@ -115,7 +115,7 @@ class GitHub extends \SocialConnect\OAuth2\AbstractProvider
      * @throws InvalidResponse
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
-    protected function getPrimaryEmail(AccessTokenInterface $accessToken)
+    protected function getPrimaryEmail(AccessTokenInterface $accessToken): ?array
     {
         $emails = $this->getEmails($accessToken);
         if ($emails) {
@@ -135,7 +135,7 @@ class GitHub extends \SocialConnect\OAuth2\AbstractProvider
      * @throws InvalidResponse
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
-    protected function getEmails(AccessTokenInterface $accessToken)
+    protected function getEmails(AccessTokenInterface $accessToken): array
     {
         return $this->request('GET', 'user/emails', [], $accessToken);
     }

@@ -14,12 +14,12 @@ use SocialConnect\Common\Entity\User;
 
 class Microsoft extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'microsoft';
+    public const string NAME = 'microsoft';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://apis.live.net/v5.0/';
     }
@@ -27,7 +27,7 @@ class Microsoft extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://login.live.com/oauth20_authorize.srf';
     }
@@ -35,7 +35,7 @@ class Microsoft extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://login.live.com/oauth20_token.srf';
     }
@@ -43,7 +43,7 @@ class Microsoft extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -51,7 +51,7 @@ class Microsoft extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'me', [], $accessToken);
 

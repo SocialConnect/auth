@@ -9,16 +9,17 @@ namespace SocialConnect\OpenID\Provider;
 
 use SocialConnect\Common\ArrayHydrator;
 use SocialConnect\Provider\AccessTokenInterface;
+use SocialConnect\Provider\Exception\InvalidAccessToken;
 use SocialConnect\Common\Entity\User;
 
 class Steam extends \SocialConnect\OpenID\AbstractProvider
 {
-    const NAME = 'steam';
+    public const string NAME = 'steam';
 
     /**
      * {@inheritdoc}
      */
-    public function getOpenIdUrl()
+    public function getOpenIdUrl(): string
     {
         return 'https://steamcommunity.com/openid/id';
     }
@@ -26,7 +27,7 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.steampowered.com/';
     }
@@ -34,7 +35,7 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -42,15 +43,13 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
     /**
      * {@inheritDoc}
      */
-    protected function parseUserIdFromIdentity($identity): string
+    protected function parseUserIdFromIdentity(string $identity): string
     {
-        preg_match(
-            '/7[0-9]{15,25}/',
-            $identity,
-            $matches
-        );
+        if (!preg_match('/7[0-9]{15,25}/', $identity, $matches)) {
+            throw new InvalidAccessToken('Unable to find Steam ID inside identity');
+        }
 
-        return (string) $matches[0];
+        return $matches[0];
     }
 
     /**
@@ -64,7 +63,7 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $query = [
             'steamids' => $accessToken->getUserId()

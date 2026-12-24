@@ -6,6 +6,8 @@
 namespace Test\OpenID\Provider;
 
 use Psr\Http\Message\ResponseInterface;
+use SocialConnect\OpenID\Exception\Unauthorized;
+use SocialConnect\Provider\Exception\InvalidAccessToken;
 
 class SteamTest extends AbstractProviderTestCase
 {
@@ -51,6 +53,24 @@ class SteamTest extends AbstractProviderTestCase
                     ]
                 ]
             ])
+        );
+    }
+
+    public function testGetAccessTokenByRequestParametersWithNotStringParameter()
+    {
+        $this->expectException(Unauthorized::class);
+
+        $this->getProvider()->getAccessTokenByRequestParameters(['openid_response_nonce' => ['nonce']]);
+    }
+
+    public function testParseUserIdFromIdentityWithoutSteamId()
+    {
+        $this->expectException(InvalidAccessToken::class);
+
+        parent::callProtectedMethod(
+            $this->getProvider(),
+            'parseUserIdFromIdentity',
+            ['https://steamcommunity.com/openid/id/unknown']
         );
     }
 }

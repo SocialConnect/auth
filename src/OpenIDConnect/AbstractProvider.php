@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace SocialConnect\OpenIDConnect;
 
 use SocialConnect\Common\Entity\User;
+use SocialConnect\Common\Exception\InvalidArgumentException;
 use SocialConnect\JWX\DecodeOptions;
 use SocialConnect\JWX\JWKSet;
 use SocialConnect\JWX\JWT;
@@ -63,7 +64,7 @@ abstract class AbstractProvider extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * @return string
      */
-    abstract public function getOpenIdUrl();
+    abstract public function getOpenIdUrl(): string;
 
     /**
      * {@inheritdoc}
@@ -86,14 +87,14 @@ abstract class AbstractProvider extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function parseToken(string $body)
+    public function parseToken(string $body): AccessToken
     {
         if (empty($body)) {
             throw new InvalidAccessToken('Provider response with empty body');
         }
 
         $result = json_decode($body, true);
-        if ($result) {
+        if (is_array($result) && $result) {
             $token = new AccessToken($result);
             $token->setJwt(
                 JWT::decode($result['id_token'], $this->getJWKSet(), new DecodeOptions())
@@ -113,12 +114,32 @@ abstract class AbstractProvider extends \SocialConnect\OAuth2\AbstractProvider
      * @param AccessTokenInterface $accessToken
      * @return User
      */
-    abstract public function extractIdentity(AccessTokenInterface $accessToken);
+    abstract public function extractIdentity(AccessTokenInterface $accessToken): User;
+
+    /**
+     * @throws InvalidArgumentException when it's not an OpenIDConnect token
+     * @throws InvalidAccessToken when the token was created without JWT
+     */
+    protected function getJwtPayload(AccessTokenInterface $accessToken): array
+    {
+        if (!$accessToken instanceof AccessToken) {
+            throw new InvalidArgumentException(
+                '$accessToken must be instance AccessToken'
+            );
+        }
+
+        $jwt = $accessToken->getJwt();
+        if (!$jwt) {
+            throw new InvalidAccessToken('AccessToken does not contain JWT');
+        }
+
+        return $jwt->getPayload();
+    }
 
     /**
      * {@inheritDoc}
      */
-    public function createAccessToken(array $information)
+    public function createAccessToken(array $information): AccessToken
     {
         $token = new AccessToken($information);
         $token->setJwt(

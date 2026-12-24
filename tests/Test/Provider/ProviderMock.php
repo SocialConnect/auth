@@ -15,7 +15,7 @@ class ProviderMock extends AbstractBaseProvider
     /**
      * @return string
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         // TODO: Implement getBaseUri() method.
         return '';
@@ -26,7 +26,7 @@ class ProviderMock extends AbstractBaseProvider
      *
      * @return string
      */
-    public function getName()
+    public function getName(): string
     {
         return 'fake';
     }
@@ -35,26 +35,26 @@ class ProviderMock extends AbstractBaseProvider
      * @param array $requestParameters
      * @return \SocialConnect\Provider\AccessTokenInterface
      */
-    public function getAccessTokenByRequestParameters(array $requestParameters)
+    public function getAccessTokenByRequestParameters(array $requestParameters): AccessTokenInterface
     {
         // TODO: Implement getAccessTokenByRequestParameters() method.
         return new class implements AccessTokenInterface {
-            public function getToken()
+            public function getToken(): ?string
             {
                 return null;
             }
 
-            public function getUserId()
+            public function getUserId(): ?string
             {
                 return null;
             }
 
-            public function getExpires()
+            public function getExpires(): ?int
             {
                 return null;
             }
 
-            public function getEmail()
+            public function getEmail(): ?string
             {
                 return null;
             }
@@ -78,7 +78,7 @@ class ProviderMock extends AbstractBaseProvider
      *
      * @throws \SocialConnect\Provider\Exception\InvalidResponse
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         // TODO: Implement getIdentity() method.
         return new User();
@@ -87,8 +87,8 @@ class ProviderMock extends AbstractBaseProvider
     /**
      * @inheritDoc
      */
-    public function createAccessToken(array $information)
+    public function createAccessToken(array $information): AccessTokenInterface
     {
-        // TODO: Implement createAccessToken() method.
+        throw new \LogicException("Not implemented");
     }
 }

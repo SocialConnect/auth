@@ -12,20 +12,20 @@ interface AccessTokenInterface
     /**
      * @return string|null
      */
-    public function getToken();
+    public function getToken(): ?string;
 
     /**
      * @return string|null
      */
-    public function getUserId();
+    public function getUserId(): ?string;
 
     /**
      * @return integer|null
      */
-    public function getExpires();
+    public function getExpires(): ?int;
 
     /**
      * @return string|null
      */
-    public function getEmail();
+    public function getEmail(): ?string;
 }

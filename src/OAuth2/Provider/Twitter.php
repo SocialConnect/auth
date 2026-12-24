@@ -18,7 +18,7 @@ use SocialConnect\Provider\Exception\InvalidResponse;
  */
 class Twitter extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'twitter';
+    public const string NAME = 'twitter';
 
     /**
      * PKCE is required by X
@@ -30,27 +30,27 @@ class Twitter extends \SocialConnect\OAuth2\AbstractProvider
      *
      * @var array
      */
-    protected $scope = [
+    protected array $scope = [
         'tweet.read',
         'users.read',
     ];
 
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.x.com/2/';
     }
 
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://x.com/i/oauth2/authorize';
     }
 
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://api.x.com/2/oauth2/token';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -58,7 +58,7 @@ class Twitter extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getScopeInline()
+    public function getScopeInline(): string
     {
         return implode(' ', $this->scope);
     }
@@ -109,7 +109,7 @@ class Twitter extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $fields = $this->getArrayOption('identity.fields', ['id', 'name', 'username', 'profile_image_url']);
 

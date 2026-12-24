@@ -13,17 +13,14 @@ use SocialConnect\OAuth1\Util;
 
 class MethodRSASHA1 extends AbstractSignatureMethod
 {
-    /**
-     * @var string Path to the private key used for signing
-     */
-    private $privateKey;
+    private readonly string $privateKey;
 
     /**
      * MethodRSASHA1 constructor.
      *
      * @param string $privateKey The path to the private key used for signing
      */
-    public function __construct($privateKey)
+    public function __construct(string $privateKey)
     {
         if (!is_readable($privateKey)) {
             throw new \InvalidArgumentException('The private key is not readable');
@@ -39,7 +36,7 @@ class MethodRSASHA1 extends AbstractSignatureMethod
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): string
     {
         return 'RSA-SHA1';
     }
@@ -50,7 +47,7 @@ class MethodRSASHA1 extends AbstractSignatureMethod
      * @param Token $token
      * @return string
      */
-    public function buildSignature(string $signatureBase, Consumer $consumer, Token $token)
+    public function buildSignature(string $signatureBase, Consumer $consumer, Token $token): string
     {
         $certificate = openssl_pkey_get_private('file://' . $this->privateKey);
         $privateKeyId = openssl_pkey_get_private($certificate);

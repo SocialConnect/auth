@@ -12,7 +12,7 @@ use Throwable;
 
 class InvalidJWK extends \SocialConnect\Common\Exception
 {
-    public function __construct($message = 'Not Valid JWK', $code = 0, ?Throwable $previous = null)
+    public function __construct(string $message = 'Not Valid JWK', int $code = 0, ?Throwable $previous = null)
     {
         parent::__construct($message, $code, $previous);
     }

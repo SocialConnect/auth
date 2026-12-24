@@ -13,34 +13,34 @@ use SocialConnect\Common\Entity\User;
 
 class Vk extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'vk';
+    public const string NAME = 'vk';
 
     /**
      * {@inheritdoc}
      */
-    protected $requestHttpMethod = 'POST';
+    protected string $requestHttpMethod = 'POST';
 
     /**
      * {@inheritdoc}
      */
     protected bool $pkce = true;
 
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://id.vk.com/';
     }
 
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://id.vk.com/authorize';
     }
 
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://id.vk.com/oauth2/auth';
     }
 
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -58,7 +58,7 @@ class Vk extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $query = [
             'client_id' => $this->consumer->getKey(),

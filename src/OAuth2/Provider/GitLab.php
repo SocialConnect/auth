@@ -13,12 +13,12 @@ use SocialConnect\Common\Entity\User;
 
 class GitLab extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'gitlab';
+    public const string NAME = 'gitlab';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://gitlab.com/api/v4/';
     }
@@ -26,7 +26,7 @@ class GitLab extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://gitlab.com/oauth/authorize';
     }
@@ -34,7 +34,7 @@ class GitLab extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://gitlab.com/oauth/token';
     }
@@ -42,7 +42,7 @@ class GitLab extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -50,7 +50,7 @@ class GitLab extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * @return string
      */
-    public function getScopeInline()
+    public function getScopeInline(): string
     {
         return implode('+', $this->scope);
     }
@@ -58,7 +58,7 @@ class GitLab extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'user', [], $accessToken);
 

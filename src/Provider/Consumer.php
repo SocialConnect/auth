@@ -9,41 +9,32 @@ namespace SocialConnect\Provider;
 
 class Consumer
 {
-    /**
-     * @var string
-     */
-    protected $key;
+    protected readonly string $key;
 
-    /**
-     * @var string
-     */
-    protected $secret;
+    protected readonly string $secret;
 
     /**
      * Some API's need another key then secret for API requests
      *
-     * @var string
-     */
-    protected $public;
-
-    /**
      * @var string|null
      */
-    public $callback_url;
+    protected ?string $public = null;
+
+    public ?string $callback_url;
 
     /**
      * @param string $key
      * @param string $secret
      * @param string|null $callback_url
      */
-    public function __construct($key, $secret, $callback_url = null)
+    public function __construct(string $key, string $secret, ?string $callback_url = null)
     {
         $this->key = $key;
         $this->secret = $secret;
         $this->callback_url = $callback_url;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return "OAuthConsumer[key=$this->key,secret=$this->secret]";
     }
@@ -51,7 +42,7 @@ class Consumer
     /**
      * @return string
      */
-    public function getKey()
+    public function getKey(): string
     {
         return $this->key;
     }
@@ -59,15 +50,15 @@ class Consumer
     /**
      * @return string
      */
-    public function getSecret()
+    public function getSecret(): string
     {
         return $this->secret;
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getPublic()
+    public function getPublic(): ?string
     {
         return $this->public;
     }
@@ -75,7 +66,7 @@ class Consumer
     /**
      * @param string $public
      */
-    public function setPublic($public)
+    public function setPublic(string $public): void
     {
         $this->public = $public;
     }

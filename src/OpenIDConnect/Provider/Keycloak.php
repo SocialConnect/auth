@@ -6,32 +6,30 @@ namespace SocialConnect\OpenIDConnect\Provider;
 
 use SocialConnect\Common\ArrayHydrator;
 use SocialConnect\Common\Entity\User;
-use SocialConnect\Common\Exception\InvalidArgumentException;
 use SocialConnect\Common\HttpStack;
 use SocialConnect\OpenIDConnect\AbstractProvider;
-use SocialConnect\OpenIDConnect\AccessToken;
 use SocialConnect\Provider\AccessTokenInterface;
 use SocialConnect\Provider\Session\SessionInterface;
 
 class Keycloak extends AbstractProvider
 {
-    const NAME = 'keycloak';
+    public const string NAME = 'keycloak';
 
-    protected $name;
+    protected string $name = self::NAME;
 
-    protected $baseUrl;
+    protected string $baseUrl;
 
-    protected $realm;
+    protected string $realm;
 
-    protected $protocol = 'openid-connect';
+    protected string $protocol = 'openid-connect';
 
-    protected $hydrateMapper = [];
+    protected array $hydrateMapper = [];
 
     public function __construct(HttpStack $httpStack, SessionInterface $session, array $parameters)
     {
         parent::__construct($httpStack, $session, $parameters);
 
-        $this->name = isset($parameters['name']) ? $parameters['name'] : self::NAME;
+        $this->name = $parameters['name'] ?? self::NAME;
 
         $this->baseUrl = rtrim($this->getRequiredStringParameter('baseUrl', $parameters), '/') . '/';
 
@@ -46,12 +44,12 @@ class Keycloak extends AbstractProvider
         }
     }
 
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return $this->baseUrl;
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
@@ -63,7 +61,7 @@ class Keycloak extends AbstractProvider
         }
     }
 
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $url = sprintf('realms/%s/protocol/%s/userinfo', $this->realm, $this->protocol);
 
@@ -81,38 +79,30 @@ class Keycloak extends AbstractProvider
                     $user->setGender($value);
                 },
                 'birthdate' => static function ($value, User $user) {
-                    $user->setBirthday(date_create($value, new \DateTimeZone('UTC')));
+                    $user->setBirthday(date_create($value, new \DateTimeZone('UTC')) ?: null);
                 },
             ]);
 
         return $hydrator->hydrate(new User(), $response);
     }
 
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return $this->getBaseUri() . sprintf('realms/%s/protocol/%s/auth', $this->realm, $this->protocol);
     }
 
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return $this->getBaseUri() . sprintf('realms/%s/protocol/%s/token', $this->realm, $this->protocol);
     }
 
-    public function getOpenIdUrl()
+    public function getOpenIdUrl(): string
     {
         return $this->getBaseUri() . sprintf('realms/%s/.well-known/openid-configuration', $this->realm);
     }
 
-    public function extractIdentity(AccessTokenInterface $accessToken)
+    public function extractIdentity(AccessTokenInterface $accessToken): User
     {
-        if (!$accessToken instanceof AccessToken) {
-            throw new InvalidArgumentException(
-                '$accessToken must be instance AccessToken'
-            );
-        }
-
-        $jwt = $accessToken->getJwt();
-
         $hydrator = new ArrayHydrator($this->hydrateMapper + [
             'sub' => 'id',
             'preferred_username' => 'username',
@@ -125,17 +115,17 @@ class Keycloak extends AbstractProvider
                 $user->setGender($value);
             },
             'birthdate' => static function ($value, User $user) {
-                $user->setBirthday(date_create($value, new \DateTimeZone('UTC')));
+                $user->setBirthday(date_create($value, new \DateTimeZone('UTC')) ?: null);
             },
         ]);
 
         /** @var User $user */
-        $user = $hydrator->hydrate(new User(), $jwt->getPayload());
+        $user = $hydrator->hydrate(new User(), $this->getJwtPayload($accessToken));
 
         return $user;
     }
 
-    public function getScopeInline()
+    public function getScopeInline(): string
     {
         $scopes = $this->scope;
 

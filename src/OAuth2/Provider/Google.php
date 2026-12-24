@@ -15,12 +15,12 @@ use SocialConnect\Common\Entity\User;
 
 class Google extends AbstractProvider
 {
-    const NAME = 'google';
+    public const string NAME = 'google';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://www.googleapis.com/';
     }
@@ -28,7 +28,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://accounts.google.com/o/oauth2/auth';
     }
@@ -36,7 +36,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://accounts.google.com/o/oauth2/token';
     }
@@ -44,7 +44,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -52,7 +52,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $query = [];
 
@@ -95,7 +95,7 @@ class Google extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getScopeInline()
+    public function getScopeInline(): string
     {
         return implode(' ', $this->scope);
     }

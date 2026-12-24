@@ -3,6 +3,7 @@
  * SocialConnect project
  * @author: Patsura Dmitry https://github.com/ovr <talk@dmtry.me>
  */
+declare(strict_types=1);
 
 namespace SocialConnect\Common\Exception;
 
@@ -15,7 +16,7 @@ class Unsupported extends \SocialConnect\Common\Exception
      * @param int $code
      * @param Throwable|null $previous
      */
-    public function __construct($message = 'Unsupported functionality', $code = 0, ?Throwable $previous = null)
+    public function __construct(string $message = 'Unsupported functionality', int $code = 0, ?Throwable $previous = null)
     {
         parent::__construct($message, $code, $previous);
     }

@@ -11,20 +11,11 @@ use SocialConnect\Provider\Consumer;
 
 abstract class ClientAbstract
 {
-    /**
-     * @var Consumer
-     */
-    protected $consumer;
+    protected readonly Consumer $consumer;
 
-    /**
-     * @var string
-     */
-    protected $accessToken;
+    protected ?string $accessToken = null;
 
-    /**
-     * @var HttpStack
-     */
-    protected $httpStack;
+    protected readonly HttpStack $httpStack;
 
     /**
      * @param HttpStack $httpStack
@@ -42,9 +33,9 @@ abstract class ClientAbstract
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getAccessToken()
+    public function getAccessToken(): ?string
     {
         return $this->accessToken;
     }
@@ -52,5 +43,5 @@ abstract class ClientAbstract
     /**
      * @param string $accessToken
      */
-    abstract public function setAccessToken($accessToken);
+    abstract public function setAccessToken(string $accessToken): void;
 }

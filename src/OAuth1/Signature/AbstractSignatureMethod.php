@@ -17,7 +17,7 @@ abstract class AbstractSignatureMethod
      *
      * @return string
      */
-    abstract public function getName();
+    abstract public function getName(): string;
 
     /**
      * Build up the signature
@@ -30,5 +30,5 @@ abstract class AbstractSignatureMethod
      * @param Token $token
      * @return string
      */
-    abstract public function buildSignature(string $signatureBase, Consumer $consumer, Token $token);
+    abstract public function buildSignature(string $signatureBase, Consumer $consumer, Token $token): string;
 }

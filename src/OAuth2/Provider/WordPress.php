@@ -13,12 +13,12 @@ use SocialConnect\Common\Entity\User;
 
 class WordPress extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'wordpress';
+    public const string NAME = 'wordpress';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://public-api.wordpress.com/rest/v1/';
     }
@@ -26,7 +26,7 @@ class WordPress extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://public-api.wordpress.com/oauth2/authorize';
     }
@@ -34,7 +34,7 @@ class WordPress extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://public-api.wordpress.com/oauth2/token';
     }
@@ -42,7 +42,7 @@ class WordPress extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -60,7 +60,7 @@ class WordPress extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'me/', [], $accessToken);
 

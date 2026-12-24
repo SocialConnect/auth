@@ -13,12 +13,12 @@ use SocialConnect\Common\Entity\User;
 
 class Bitbucket extends \SocialConnect\OAuth2\AbstractProvider
 {
-    const NAME = 'bitbucket';
+    public const string NAME = 'bitbucket';
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.bitbucket.org/2.0/';
     }
@@ -26,7 +26,7 @@ class Bitbucket extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://bitbucket.org/site/oauth2/authorize';
     }
@@ -34,7 +34,7 @@ class Bitbucket extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://bitbucket.org/site/oauth2/access_token';
     }
@@ -42,7 +42,7 @@ class Bitbucket extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -50,7 +50,7 @@ class Bitbucket extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'user', [], $accessToken);
 

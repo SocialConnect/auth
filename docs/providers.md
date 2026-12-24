@@ -35,7 +35,6 @@ The table below lists the social networks currently supported. Check the
 | Meetup                          | OAuth2           |              |
 | [Odnoklassniki](#odnoklassniki) | OAuth2           |              |
 | Discord                         | OAuth2           |              |
-| Steein                          | OAuth2           |              |
 | LinkedIn                        | OAuth2           |              |
 | Yahoo!                          | OAuth2           |              |
 | Wordpress                       | OAuth2           |              |
@@ -70,7 +69,6 @@ The table below lists the social networks currently supported. Check the
 | Meetup                | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | [Odnoklassniki](#odnoklassniki)       | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | Discord               | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
-| Steein                | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | LinkedIn              | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | Yahoo!                | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | Wordpress             | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |

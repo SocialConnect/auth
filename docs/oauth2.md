@@ -43,7 +43,6 @@ Library has built in support for the following providers:
 | Meetup                          |              |
 | Odnoklassniki                   |              |
 | Discord                         |              |
-| Steein                          |              |
 | LinkedIn                        |              |
 | Yahoo!                          |              |
 | Wordpress                       |              |

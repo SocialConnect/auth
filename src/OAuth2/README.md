@@ -30,7 +30,6 @@ OAuth2 client implementation for `socialconnect/auth` project.
 | Meetup                          |              |
 | Odnoklassniki                   |              |
 | Discord                         |              |
-| Steein                          |              |
 | LinkedIn                        |              |
 | Yahoo!                          |              |
 | Wordpress                       |              |

@@ -92,6 +92,33 @@ class YahooTest extends AbstractProviderTestCase
         parent::assertSame('johndoe', $result->username);
     }
 
+    public static function birthdayProvider(): array
+    {
+        return [
+            [['birthdate' => '11/26', 'birthYear' => '1994'], '1994-11-26'],
+            [['birthdate' => '5/2', 'birthYear' => 1994], '1994-05-02'],
+            // Without the year it is not possible to build a date
+            [['birthdate' => '11/26'], null],
+            [['birthYear' => '1994'], null],
+            [['birthdate' => 'invalid', 'birthYear' => '1994'], null],
+        ];
+    }
+
+    #[DataProvider('birthdayProvider')]
+    public function testGetIdentityBirthday(array $profile, ?string $expected): void
+    {
+        $httpClient = $this->mockClientResponse(
+            json_encode(['profile' => ['guid' => '12345'] + $profile])
+        );
+
+        $result = $this->getProvider($httpClient)->getIdentity(
+            new AccessToken(['access_token' => '123456789', 'xoauth_yahoo_guid' => '12345'])
+        );
+
+        parent::assertInstanceOf(User::class, $result);
+        parent::assertSame($expected, $result->getBirthday()?->format('Y-m-d'));
+    }
+
     /**
      * {@inheritDoc}
      */

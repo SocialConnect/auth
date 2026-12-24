@@ -22,6 +22,20 @@ abstract class AbstractProvider extends AbstractBaseProvider
     abstract public function getOpenIdUrl();
 
     /**
+     * Fields that must be covered by the signature of a positive assertion
+     *
+     * @link https://openid.net/specs/openid-authentication-2_0.html#positive_assertions
+     */
+    private const REQUIRED_SIGNED_FIELDS = [
+        'op_endpoint',
+        'claimed_id',
+        'identity',
+        'return_to',
+        'response_nonce',
+        'assoc_handle',
+    ];
+
+    /**
      * @var int
      */
     protected $version;
@@ -96,7 +110,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
 
     protected function getRequiredRequestParameter(array $requestParameters, string $key)
     {
-        if (isset($requestParameters[$key])) {
+        if (is_string($requestParameters[$key] ?? null)) {
             return $requestParameters[$key];
         }
 
@@ -150,6 +164,19 @@ abstract class AbstractProvider extends AbstractBaseProvider
     }
 
     /**
+     * @param string $signed Comma-separated list of signed fields
+     * @return void
+     * @throws Unauthorized
+     */
+    private function checkSignedFields(string $signed): void
+    {
+        $missing = array_diff(self::REQUIRED_SIGNED_FIELDS, explode(',', $signed));
+        if ($missing) {
+            throw new Unauthorized('Required fields are not signed: ' . implode(', ', $missing));
+        }
+    }
+
+    /**
      * @link http://openid.net/specs/openid-authentication-2_0.html#verification
      *
      * @param array $requestParameters
@@ -164,26 +191,31 @@ abstract class AbstractProvider extends AbstractBaseProvider
         $nonce = $this->getRequiredRequestParameter($requestParameters, 'openid_response_nonce');
         $this->checkNonce($nonce);
 
+        $signed = $this->getRequiredRequestParameter($requestParameters, 'openid_signed');
+        $this->checkSignedFields($signed);
+
+        $opEndpoint = $this->getRequiredRequestParameter($requestParameters, 'openid_op_endpoint');
+        $identity = $this->getRequiredRequestParameter($requestParameters, 'openid_identity');
+
         $params = [
             'openid.assoc_handle' => $this->getRequiredRequestParameter($requestParameters, 'openid_assoc_handle'),
-            'openid.signed' => $this->getRequiredRequestParameter($requestParameters, 'openid_signed'),
+            'openid.signed' => $signed,
             'openid.sig' => $this->getRequiredRequestParameter($requestParameters, 'openid_sig'),
             'openid.ns' => $this->getRequiredRequestParameter($requestParameters, 'openid_ns'),
-            'openid.op_endpoint' => $requestParameters['openid_op_endpoint'],
-            'openid.claimed_id' => $requestParameters['openid_claimed_id'],
-            'openid.identity' => $requestParameters['openid_identity'],
+            'openid.op_endpoint' => $opEndpoint,
+            'openid.claimed_id' => $this->getRequiredRequestParameter($requestParameters, 'openid_claimed_id'),
+            'openid.identity' => $identity,
             'openid.return_to' => $this->getRedirectUrl(),
             'openid.response_nonce' => $nonce,
             'openid.mode' => 'check_authentication'
         ];
 
-        if (isset($requestParameters['openid_claimed_id'])) {
-            $claimedId = $requestParameters['openid_claimed_id'];
-        } else {
-            $claimedId = $requestParameters['openid_identity'];
-        }
+        // Request parameters are controlled by the visitor, never use them to find the server that verifies the assertion
+        $this->discover($this->getOpenIdUrl());
 
-        $this->discover($claimedId);
+        if ($opEndpoint !== $this->loginEntrypoint) {
+            throw new Unauthorized('Unexpected openid_op_endpoint');
+        }
 
         $response = $this->executeRequest(
             $this->httpStack->createRequest('POST', $this->loginEntrypoint)
@@ -192,12 +224,11 @@ abstract class AbstractProvider extends AbstractBaseProvider
         );
 
         $content = $response->getBody()->getContents();
-        if (preg_match('/is_valid\s*:\s*true/i', $content)) {
+        // Response is a list of "key:value" lines, match the whole line to ignore this text inside other fields
+        if (preg_match('/^is_valid:true$/m', $content)) {
             return new AccessToken(
-                $requestParameters['openid_identity'],
-                $this->parseUserIdFromIdentity(
-                    $requestParameters['openid_identity']
-                )
+                $identity,
+                $this->parseUserIdFromIdentity($identity)
             );
         }
 

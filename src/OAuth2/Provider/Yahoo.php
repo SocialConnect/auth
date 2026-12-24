@@ -106,8 +106,9 @@ class Yahoo extends \SocialConnect\OAuth2\AbstractProvider
             $result['username'] = $username['handle'];
         }
 
-        if (isset($result['birthdate'])) {
-            $result['birthdate'] = date('Y-m-d', strtotime($result['birthdate'] . '/' . $result['birthdate']));
+        // Yahoo splits birthday into birthdate (month/day) and birthYear
+        if (isset($result['birthdate'], $result['birthYear'])) {
+            $result['birthday'] = "{$result['birthdate']}/{$result['birthYear']}";
         }
 
         $hydrator = new ArrayHydrator([
@@ -132,7 +133,9 @@ class Yahoo extends \SocialConnect\OAuth2\AbstractProvider
                         break;
                 }
             },
-            'birth_date' => 'birth_date',
+            'birthday'   => static function ($value, User $user) {
+                $user->setBirthday(\DateTime::createFromFormat('!m/d/Y', $value) ?: null);
+            },
         ]);
 
         return $hydrator->hydrate(new User(), $result);

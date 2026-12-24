@@ -45,11 +45,11 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
      */
     protected function parseUserIdFromIdentity(string $identity): string
     {
-        if (!preg_match('/7[0-9]{15,25}/', $identity, $matches)) {
+        if (!preg_match('~^https?://steamcommunity\.com/openid/id/(7[0-9]{15,25})$~D', $identity, $matches)) {
             throw new InvalidAccessToken('Unable to find Steam ID inside identity');
         }
 
-        return $matches[0];
+        return $matches[1];
     }
 
     /**

@@ -35,6 +35,7 @@ class Apple extends AbstractProvider
     public function discover(): array
     {
         return [
+            'issuer' => 'https://appleid.apple.com',
             'jwks_uri' => 'https://appleid.apple.com/auth/keys'
         ];
     }

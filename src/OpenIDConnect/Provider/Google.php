@@ -58,6 +58,22 @@ class Google extends AbstractProvider
     }
 
     /**
+     * Google can issue tokens with issuer without scheme
+     *
+     * @link https://developers.google.com/identity/openid-connect/openid-connect#validatinganidtoken
+     *
+     * {@inheritdoc}
+     */
+    protected function getExpectedIssuer(array $payload): string
+    {
+        if (($payload['iss'] ?? null) === 'accounts.google.com') {
+            return 'accounts.google.com';
+        }
+
+        return parent::getExpectedIssuer($payload);
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function extractIdentity(AccessTokenInterface $accessToken): User
@@ -84,6 +100,8 @@ class Google extends AbstractProvider
     public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $response = $this->request('GET', 'oauth2/v1/userinfo', [], $accessToken);
+
+        $this->assertSameSubject($accessToken, $response['id'] ?? null);
 
         $hydrator = new ArrayHydrator([
             'id' => 'id',

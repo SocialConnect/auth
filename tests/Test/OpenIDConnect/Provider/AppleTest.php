@@ -13,6 +13,11 @@ use SocialConnect\OAuth2\AccessToken;
 
 class AppleTest extends AbstractProviderTestCase
 {
+    protected function getIssuer(): string
+    {
+        return 'https://appleid.apple.com';
+    }
+
     /**
      * {@inheritdoc}
      */

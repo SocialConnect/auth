@@ -16,12 +16,6 @@ parameters:
 			message: '#^Property SocialConnect\\OAuth1\\AbstractProvider\:\:\$consumerToken \(SocialConnect\\OAuth1\\Token\) does not accept SocialConnect\\Provider\\AccessTokenInterface\.$#'
 			identifier: assign.propertyType
 			count: 1
-			path: src/OAuth1/Provider/Px500.php
-
-		-
-			message: '#^Property SocialConnect\\OAuth1\\AbstractProvider\:\:\$consumerToken \(SocialConnect\\OAuth1\\Token\) does not accept SocialConnect\\Provider\\AccessTokenInterface\.$#'
-			identifier: assign.propertyType
-			count: 1
 			path: src/OAuth1/Provider/Trello.php
 
 		-

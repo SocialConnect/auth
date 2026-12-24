@@ -26,7 +26,6 @@ Library has built in support for the following providers:
 | Adapter Unique Name             | API Version  |
 |---------------------------------|--------------|
 | Atlassian                       |              |
-| 500px                           |              |
 | Trello                          |              |
 | Tumblr                          |              |
 | [Twitter](#twitter)             |              |

@@ -13,7 +13,6 @@ OAuth1 client implementation for `socialconnect/auth` project.
 | Adapter Unique Name             | API Version  |
 |---------------------------------|--------------|
 | Atlassian                       |              |
-| 500px                           |              |
 | Trello                          |              |
 | Tumblr                          |              |
 | Twitter                         |              |

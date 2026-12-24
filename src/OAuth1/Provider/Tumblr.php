@@ -63,7 +63,7 @@ class Tumblr extends AbstractProvider
      */
     public function getIdentity(AccessTokenInterface $accessToken): User
     {
-        $this->consumerToken = $accessToken;
+        $this->useAccessToken($accessToken);
 
         $result = $this->request(
             'GET',

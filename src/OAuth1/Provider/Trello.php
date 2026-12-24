@@ -62,7 +62,7 @@ class Trello extends AbstractProvider
      */
     public function getIdentity(AccessTokenInterface $accessToken): User
     {
-        $this->consumerToken = $accessToken;
+        $this->useAccessToken($accessToken);
 
         $parameters = [
             'key' => $this->consumer->getKey(),

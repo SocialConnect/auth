@@ -6,10 +6,8 @@ namespace SocialConnect\OpenIDConnect\Provider;
 
 use SocialConnect\Common\ArrayHydrator;
 use SocialConnect\Common\Entity\User;
-use SocialConnect\Common\Exception\InvalidArgumentException;
 use SocialConnect\Common\HttpStack;
 use SocialConnect\OpenIDConnect\AbstractProvider;
-use SocialConnect\OpenIDConnect\AccessToken;
 use SocialConnect\Provider\AccessTokenInterface;
 use SocialConnect\Provider\Session\SessionInterface;
 
@@ -81,7 +79,7 @@ class Keycloak extends AbstractProvider
                     $user->setGender($value);
                 },
                 'birthdate' => static function ($value, User $user) {
-                    $user->setBirthday(date_create($value, new \DateTimeZone('UTC')));
+                    $user->setBirthday(date_create($value, new \DateTimeZone('UTC')) ?: null);
                 },
             ]);
 
@@ -105,14 +103,6 @@ class Keycloak extends AbstractProvider
 
     public function extractIdentity(AccessTokenInterface $accessToken): User
     {
-        if (!$accessToken instanceof AccessToken) {
-            throw new InvalidArgumentException(
-                '$accessToken must be instance AccessToken'
-            );
-        }
-
-        $jwt = $accessToken->getJwt();
-
         $hydrator = new ArrayHydrator($this->hydrateMapper + [
             'sub' => 'id',
             'preferred_username' => 'username',
@@ -125,12 +115,12 @@ class Keycloak extends AbstractProvider
                 $user->setGender($value);
             },
             'birthdate' => static function ($value, User $user) {
-                $user->setBirthday(date_create($value, new \DateTimeZone('UTC')));
+                $user->setBirthday(date_create($value, new \DateTimeZone('UTC')) ?: null);
             },
         ]);
 
         /** @var User $user */
-        $user = $hydrator->hydrate(new User(), $jwt->getPayload());
+        $user = $hydrator->hydrate(new User(), $this->getJwtPayload($accessToken));
 
         return $user;
     }

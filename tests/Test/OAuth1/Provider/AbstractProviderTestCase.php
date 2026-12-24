@@ -8,6 +8,7 @@ namespace Test\OAuth1\Provider;
 
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\ResponseInterface;
+use SocialConnect\Common\Exception\InvalidArgumentException;
 use SocialConnect\OAuth1\AccessToken;
 use SocialConnect\OAuth1\AbstractProvider;
 use SocialConnect\Provider\Session\SessionInterface;
@@ -75,5 +76,12 @@ abstract class AbstractProviderTestCase extends \Test\Provider\AbstractProviderT
                 'oauth_token_secret' => 'secret',
             ])
         );
+    }
+
+    public function testGetIdentityWithNotOAuth1Token()
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->getProvider()->getIdentity(new \SocialConnect\OAuth2\AccessToken(['access_token' => 'token']));
     }
 }

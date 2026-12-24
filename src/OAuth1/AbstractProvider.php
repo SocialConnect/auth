@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace SocialConnect\OAuth1;
 
 use Psr\Http\Message\ResponseInterface;
+use SocialConnect\Common\Exception\InvalidArgumentException;
 use SocialConnect\Common\Exception\Unsupported;
 use SocialConnect\Common\HttpStack;
 use SocialConnect\OAuth1\Exception\Unauthorized;
@@ -130,6 +131,22 @@ abstract class AbstractProvider extends AbstractBaseProvider
         $parts = Util::urlencodeRFC3986($parts);
 
         return implode('&', $parts);
+    }
+
+    /**
+     * Sign next requests with the secret of $accessToken
+     *
+     * @throws InvalidArgumentException when it's not an OAuth1 token
+     */
+    protected function useAccessToken(AccessTokenInterface $accessToken): void
+    {
+        if (!$accessToken instanceof Token) {
+            throw new InvalidArgumentException(
+                '$accessToken must be instance of ' . Token::class
+            );
+        }
+
+        $this->consumerToken = $accessToken;
     }
 
     public function authorizationHeader(array $query): string

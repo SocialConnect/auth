@@ -6,8 +6,6 @@ namespace SocialConnect\OpenIDConnect\Provider;
 
 use SocialConnect\Common\ArrayHydrator;
 use SocialConnect\Common\Entity\User;
-use SocialConnect\Common\Exception\InvalidArgumentException;
-use SocialConnect\OpenIDConnect\AccessToken;
 use SocialConnect\Provider\AccessTokenInterface;
 use SocialConnect\OpenIDConnect\AbstractProvider;
 use SocialConnect\Common\HttpStack;
@@ -83,21 +81,13 @@ class AzureAD extends AbstractProvider
      */
     public function extractIdentity(AccessTokenInterface $accessToken): User
     {
-        if (!$accessToken instanceof AccessToken) {
-            throw new InvalidArgumentException(
-                '$accessToken must be instance AccessToken'
-            );
-        }
-
-        $jwt = $accessToken->getJwt();
-
         $hydrator = new ArrayHydrator([
             'sub' => 'id',
             'name' => 'username',
             'email' => 'email'
         ]);
 
-        $user = $hydrator->hydrate(new User(), $jwt->getPayload());
+        $user = $hydrator->hydrate(new User(), $this->getJwtPayload($accessToken));
 
         return $user;
     }

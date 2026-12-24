@@ -9,6 +9,7 @@ namespace SocialConnect\OpenID\Provider;
 
 use SocialConnect\Common\ArrayHydrator;
 use SocialConnect\Provider\AccessTokenInterface;
+use SocialConnect\Provider\Exception\InvalidAccessToken;
 use SocialConnect\Common\Entity\User;
 
 class Steam extends \SocialConnect\OpenID\AbstractProvider
@@ -44,13 +45,11 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
      */
     protected function parseUserIdFromIdentity(string $identity): string
     {
-        preg_match(
-            '/7[0-9]{15,25}/',
-            $identity,
-            $matches
-        );
+        if (!preg_match('/7[0-9]{15,25}/', $identity, $matches)) {
+            throw new InvalidAccessToken('Unable to find Steam ID inside identity');
+        }
 
-        return (string) $matches[0];
+        return $matches[0];
     }
 
     /**

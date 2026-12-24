@@ -97,4 +97,21 @@ abstract class AbstractProviderTestCase extends \Test\Provider\AbstractProviderT
             json_encode([])
         );
     }
+
+    public function testParseTokenScalarJson()
+    {
+        $this->expectException(InvalidAccessToken::class);
+
+        $this->getProvider()->parseToken('123');
+    }
+
+    public function testExtractIdentityWithoutJwt()
+    {
+        $this->expectException(InvalidAccessToken::class);
+        $this->expectExceptionMessage('AccessToken does not contain JWT');
+
+        $this->getProvider()->extractIdentity(
+            new \SocialConnect\OpenIDConnect\AccessToken(['access_token' => 'token', 'id_token' => 'test'])
+        );
+    }
 }

@@ -85,6 +85,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
     /**
      * @param string $identity
      * @return string
+     * @throws InvalidAccessToken
      */
     abstract protected function parseUserIdFromIdentity(string $identity): string;
 

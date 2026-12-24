@@ -62,7 +62,7 @@ class Vimeo extends \SocialConnect\OAuth2\AbstractProvider
         }
 
         $response = json_decode($body, true);
-        if ($response) {
+        if (is_array($response) && $response) {
             $token = new AccessToken($response);
 
             // Vimeo return User on get Access Token Request (looks like to protect round trips)

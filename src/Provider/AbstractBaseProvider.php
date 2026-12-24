@@ -222,7 +222,7 @@ abstract class AbstractBaseProvider
     protected function hydrateResponse(ResponseInterface $response): array
     {
         $result = json_decode($response->getBody()->getContents(), true);
-        if (!$result) {
+        if (!is_array($result) || !$result) {
             throw new InvalidResponse(
                 'API response is not a valid JSON object',
                 $response

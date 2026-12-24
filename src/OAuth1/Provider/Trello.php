@@ -14,7 +14,7 @@ use SocialConnect\Common\Entity\User;
 
 class Trello extends AbstractProvider
 {
-    public const NAME = 'trello';
+    public const string NAME = 'trello';
 
     /**
      * {@inheritdoc}

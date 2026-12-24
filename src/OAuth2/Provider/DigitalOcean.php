@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class DigitalOcean extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const NAME = 'digital-ocean';
+    public const string NAME = 'digital-ocean';
 
     /**
      * {@inheritdoc}

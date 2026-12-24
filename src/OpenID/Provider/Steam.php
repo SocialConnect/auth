@@ -14,7 +14,7 @@ use SocialConnect\Common\Entity\User;
 
 class Steam extends \SocialConnect\OpenID\AbstractProvider
 {
-    public const NAME = 'steam';
+    public const string NAME = 'steam';
 
     /**
      * {@inheritdoc}

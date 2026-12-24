@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class Instagram extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const NAME = 'instagram';
+    public const string NAME = 'instagram';
 
     /**
      * {@inheritdoc}

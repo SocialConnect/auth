@@ -14,7 +14,7 @@ use SocialConnect\Common\Entity\User;
 
 class LinkedIn extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const NAME = 'linkedin';
+    public const string NAME = 'linkedin';
 
     /**
      * @var array

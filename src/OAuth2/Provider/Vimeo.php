@@ -16,7 +16,7 @@ use SocialConnect\Common\Exception\Unsupported;
 
 class Vimeo extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const NAME = 'vimeo';
+    public const string NAME = 'vimeo';
 
     protected ?User $user = null;
 

@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class Yandex extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const NAME = 'yandex';
+    public const string NAME = 'yandex';
 
     /**
      * {@inheritdoc}

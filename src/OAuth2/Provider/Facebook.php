@@ -13,7 +13,7 @@ use SocialConnect\Common\Entity\User;
 
 class Facebook extends \SocialConnect\OAuth2\AbstractProvider
 {
-    public const NAME = 'facebook';
+    public const string NAME = 'facebook';
 
     public function getBaseUri(): string
     {

@@ -7,6 +7,7 @@
 namespace Test\OAuth2\Provider;
 
 use Psr\Http\Message\ResponseInterface;
+use SocialConnect\Common\Entity\User;
 
 class VimeoTest extends AbstractProviderTestCase
 {
@@ -33,6 +34,29 @@ class VimeoTest extends AbstractProviderTestCase
     public function testGetIdentitySuccess()
     {
         parent::markTestSkipped('Special for Vimeo');
+    }
+
+    public function testParseTokenWithUser(): void
+    {
+        $provider = $this->getProvider();
+
+        $accessToken = $provider->parseToken(
+            json_encode([
+                'access_token' => 'XXXXXXXX',
+                'user' => [
+                    'uri' => '/users/12345',
+                    'name' => 'John Doe',
+                ],
+            ])
+        );
+
+        parent::assertSame('12345', $accessToken->getUserId());
+
+        $user = $provider->getIdentity($accessToken);
+
+        parent::assertInstanceOf(User::class, $user);
+        parent::assertSame('12345', $user->id);
+        parent::assertSame('John Doe', $user->fullname);
     }
 
     /**

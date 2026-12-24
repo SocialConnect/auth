@@ -12,30 +12,15 @@ use SocialConnect\Provider\Exception\InvalidAccessToken;
 
 class AccessToken implements AccessTokenInterface
 {
-    /**
-     * @var string
-     */
-    protected $token;
+    protected string $token;
 
-    /**
-     * @var string|null
-     */
-    protected $refreshToken;
+    protected ?string $refreshToken = null;
 
-    /**
-     * @var int|null
-     */
-    protected $expires;
+    protected ?int $expires = null;
 
-    /**
-     * @var string|null
-     */
-    protected $uid;
+    protected ?string $uid = null;
 
-    /**
-     * @var string|null
-     */
-    protected $email;
+    protected ?string $email = null;
 
     /**
      * @param array $token
@@ -49,6 +34,10 @@ class AccessToken implements AccessTokenInterface
             );
         }
 
+        if (!is_string($token['access_token'])) {
+            throw new InvalidAccessToken('access_token value must be a string');
+        }
+
         $this->token = $token['access_token'];
 
         // Show preference to 'expires_in' since it is defined in RFC6749 Section 5.1.
@@ -58,11 +47,11 @@ class AccessToken implements AccessTokenInterface
                 throw new InvalidAccessToken('expires_in value must be an integer');
             }
 
-            $this->expires = $token['expires_in'] != 0 ? time() + $token['expires_in'] : 0;
+            $this->expires = $token['expires_in'] != 0 ? time() + (int) $token['expires_in'] : 0;
         } elseif (!empty($token['expires'])) {
             // Some providers supply the seconds until expiration rather than
             // the exact timestamp. Take a best guess at which we received.
-            $expires = $token['expires'];
+            $expires = (int) $token['expires'];
             if (!$this->isExpirationTimestamp($expires)) {
                 $expires += time();
             }
@@ -75,11 +64,11 @@ class AccessToken implements AccessTokenInterface
         }
 
         if (isset($token['refresh_token'])) {
-            $this->refreshToken = $token['refresh_token'];
+            $this->refreshToken = (string) $token['refresh_token'];
         }
 
         if (isset($token['email'])) {
-            $this->email = $token['email'];
+            $this->email = (string) $token['email'];
         }
     }
 
@@ -89,7 +78,7 @@ class AccessToken implements AccessTokenInterface
      * @param integer $value
      * @return bool
      */
-    protected function isExpirationTimestamp($value)
+    protected function isExpirationTimestamp(int $value): bool
     {
         // If the given value is larger than the original OAuth 2 draft date,
         // assume that it is meant to be a (possible expired) timestamp.
@@ -100,7 +89,7 @@ class AccessToken implements AccessTokenInterface
     /**
      * @return string
      */
-    public function getToken()
+    public function getToken(): string
     {
         return $this->token;
     }
@@ -108,7 +97,7 @@ class AccessToken implements AccessTokenInterface
     /**
      * @param string $uid
      */
-    public function setUserId(string $uid)
+    public function setUserId(string $uid): void
     {
         $this->uid = $uid;
     }
@@ -116,7 +105,7 @@ class AccessToken implements AccessTokenInterface
     /**
      * @param string $email
      */
-    public function setEmail(string $email)
+    public function setEmail(string $email): void
     {
         $this->email = $email;
     }
@@ -124,7 +113,7 @@ class AccessToken implements AccessTokenInterface
     /**
      * @return string|null
      */
-    public function getUserId()
+    public function getUserId(): ?string
     {
         return $this->uid;
     }
@@ -132,7 +121,7 @@ class AccessToken implements AccessTokenInterface
     /**
      * @return int|null
      */
-    public function getExpires()
+    public function getExpires(): ?int
     {
         return $this->expires;
     }

@@ -3,6 +3,7 @@
  * SocialConnect project
  * @author: Patsura Dmitry @ovr <talk@dmtry.me>
  */
+declare(strict_types=1);
 
 namespace SocialConnect\Common\Entity;
 
@@ -21,57 +22,30 @@ class User extends \stdClass
         self::GENDER_OTHER,
     ];
 
-    /**
-     * @var string
-     */
-    public $id;
+    public ?string $id = null;
 
-    /**
-     * @var string
-     */
-    public $firstname;
+    public ?string $firstname = null;
 
-    /**
-     * @var string
-     */
-    public $lastname;
+    public ?string $lastname = null;
 
-    /**
-     * @var string
-     */
-    public $email;
+    public ?string $email = null;
 
-    /**
-     * @var bool
-     */
-    public $emailVerified = false;
+    public bool $emailVerified = false;
 
-    /**
-     * @var \DateTime|null
-     */
-    protected $birthday;
+    protected ?\DateTime $birthday = null;
 
-    /**
-     * @var string|null
-     */
-    public $username;
+    public ?string $username = null;
 
     /**
      * One of the GENDER_-constants or null when the provider did not supply it
      *
      * @var string|null
      */
-    protected $gender;
+    protected ?string $gender = null;
 
-    /**
-     * @var string|null
-     */
-    public $fullname;
+    public ?string $fullname = null;
 
-    /**
-     * @var string|null
-     */
-    public $pictureURL;
+    public ?string $pictureURL = null;
 
     /**
      * @return \DateTime|null

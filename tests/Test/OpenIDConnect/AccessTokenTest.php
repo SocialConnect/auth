@@ -51,4 +51,15 @@ class AccessTokenTest extends AbstractTestCase
             'user_id' => $expectedUserId,
         ]);
     }
+
+    public function testConstructFailedWithNotStringIdToken()
+    {
+        $this->expectException(InvalidAccessToken::class);
+        $this->expectExceptionMessage('id_token value must be a string');
+
+        new AccessToken([
+            'access_token' => 'token',
+            'id_token' => ['test'],
+        ]);
+    }
 }

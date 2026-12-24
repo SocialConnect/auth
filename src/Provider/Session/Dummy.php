@@ -12,14 +12,14 @@ namespace SocialConnect\Provider\Session;
  */
 class Dummy implements SessionInterface
 {
-    protected $storage = [];
+    protected array $storage = [];
 
     /**
      * @param string $key
      *
      * @return mixed
      */
-    public function get($key)
+    public function get(string $key): mixed
     {
         if (isset($this->storage[$key])) {
             return $this->storage[$key];
@@ -32,7 +32,7 @@ class Dummy implements SessionInterface
      * @param string $key
      * @param mixed $value
      */
-    public function set($key, $value)
+    public function set(string $key, mixed $value): void
     {
         $this->storage[$key] = $value;
     }
@@ -40,7 +40,7 @@ class Dummy implements SessionInterface
     /**
      * @param string $key
      */
-    public function delete($key)
+    public function delete(string $key): void
     {
         if (isset($this->storage[$key])) {
             unset($this->storage[$key]);

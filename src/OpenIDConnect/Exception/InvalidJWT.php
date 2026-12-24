@@ -12,7 +12,7 @@ use Throwable;
 
 class InvalidJWT extends \SocialConnect\Common\Exception
 {
-    public function __construct($message = 'Not Valid JWT', $code = 0, ?Throwable $previous = null)
+    public function __construct(string $message = 'Not Valid JWT', int $code = 0, ?Throwable $previous = null)
     {
         parent::__construct($message, $code, $previous);
     }

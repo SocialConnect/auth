@@ -8,6 +8,8 @@ namespace Test\OAuth2\Provider;
 
 use Psr\Http\Message\ResponseInterface;
 use SocialConnect\Common\Entity\User;
+use SocialConnect\Common\Exception\Unsupported;
+use SocialConnect\OAuth2\AccessToken;
 
 class VimeoTest extends AbstractProviderTestCase
 {
@@ -69,5 +71,12 @@ class VimeoTest extends AbstractProviderTestCase
                 'id' => 12345,
             ])
         );
+    }
+
+    public function testGetIdentityWithoutUserFromTokenResponse()
+    {
+        $this->expectException(Unsupported::class);
+
+        $this->getProvider()->getIdentity(new AccessToken(['access_token' => '123456789']));
     }
 }

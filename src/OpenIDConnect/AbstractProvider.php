@@ -63,7 +63,7 @@ abstract class AbstractProvider extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * @return string
      */
-    abstract public function getOpenIdUrl();
+    abstract public function getOpenIdUrl(): string;
 
     /**
      * {@inheritdoc}
@@ -86,7 +86,7 @@ abstract class AbstractProvider extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function parseToken(string $body)
+    public function parseToken(string $body): AccessToken
     {
         if (empty($body)) {
             throw new InvalidAccessToken('Provider response with empty body');
@@ -113,12 +113,12 @@ abstract class AbstractProvider extends \SocialConnect\OAuth2\AbstractProvider
      * @param AccessTokenInterface $accessToken
      * @return User
      */
-    abstract public function extractIdentity(AccessTokenInterface $accessToken);
+    abstract public function extractIdentity(AccessTokenInterface $accessToken): User;
 
     /**
      * {@inheritDoc}
      */
-    public function createAccessToken(array $information)
+    public function createAccessToken(array $information): AccessToken
     {
         $token = new AccessToken($information);
         $token->setJwt(

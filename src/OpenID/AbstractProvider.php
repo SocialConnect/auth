@@ -19,23 +19,17 @@ abstract class AbstractProvider extends AbstractBaseProvider
     /**
      * @return string
      */
-    abstract public function getOpenIdUrl();
+    abstract public function getOpenIdUrl(): string;
 
-    /**
-     * @var int
-     */
-    protected $version;
+    protected int $version;
 
-    /**
-     * @var string
-     */
-    protected $loginEntrypoint;
+    protected string $loginEntrypoint;
 
     /**
      * @param bool $immediate
      * @return string
      */
-    protected function makeAuthUrlV2($immediate)
+    protected function makeAuthUrlV2(bool $immediate): string
     {
         $params = [
             'openid.ns' => 'http://specs.openid.net/auth/2.0',
@@ -56,7 +50,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
      * @throws InvalidResponse
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
-    protected function discover(string $url)
+    protected function discover(string $url): string
     {
         $response = $this->executeRequest(
             $this->httpStack->createRequest('GET', $url)
@@ -92,11 +86,11 @@ abstract class AbstractProvider extends AbstractBaseProvider
      * @param string $identity
      * @return string
      */
-    abstract protected function parseUserIdFromIdentity($identity): string;
+    abstract protected function parseUserIdFromIdentity(string $identity): string;
 
-    protected function getRequiredRequestParameter(array $requestParameters, string $key)
+    protected function getRequiredRequestParameter(array $requestParameters, string $key): string
     {
-        if (isset($requestParameters[$key])) {
+        if (is_string($requestParameters[$key] ?? null)) {
             return $requestParameters[$key];
         }
 
@@ -159,7 +153,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
      * @throws Unauthorized
      * @throws \Psr\Http\Client\ClientExceptionInterface
      */
-    public function getAccessTokenByRequestParameters(array $requestParameters)
+    public function getAccessTokenByRequestParameters(array $requestParameters): AccessToken
     {
         $nonce = $this->getRequiredRequestParameter($requestParameters, 'openid_response_nonce');
         $this->checkNonce($nonce);
@@ -218,7 +212,7 @@ abstract class AbstractProvider extends AbstractBaseProvider
     /**
      * {@inheritDoc}
      */
-    public function createAccessToken(array $information)
+    public function createAccessToken(array $information): AccessToken
     {
         throw new Unsupported('It\'s useful to use this method for OpenID, are you sure?');
     }

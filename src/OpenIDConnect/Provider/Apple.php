@@ -26,7 +26,7 @@ class Apple extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getOpenIdUrl()
+    public function getOpenIdUrl(): string
     {
         throw new Unsupported('Apple does not support openid-configuration url');
     }
@@ -44,7 +44,7 @@ class Apple extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://appleid.apple.com/';
     }
@@ -52,7 +52,7 @@ class Apple extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://appleid.apple.com/auth/authorize';
     }
@@ -60,7 +60,7 @@ class Apple extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://appleid.apple.com/auth/token';
     }
@@ -68,7 +68,7 @@ class Apple extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -76,7 +76,7 @@ class Apple extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function extractIdentity(AccessTokenInterface $accessToken)
+    public function extractIdentity(AccessTokenInterface $accessToken): User
     {
         if (!$accessToken instanceof AccessToken) {
             throw new InvalidArgumentException(
@@ -89,7 +89,10 @@ class Apple extends AbstractProvider
         $hydrator = new ArrayHydrator([
             'sub' => 'id',
             'email' => 'email',
-            'email_verified' => 'emailVerified'
+            // Apple can return it as a string: "true" or "false"
+            'email_verified' => static function ($value, User $user) {
+                $user->emailVerified = filter_var($value, FILTER_VALIDATE_BOOLEAN);
+            },
         ]);
 
         /** @var User $user */
@@ -103,7 +106,7 @@ class Apple extends AbstractProvider
      *
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         return $this->extractIdentity($accessToken);
     }

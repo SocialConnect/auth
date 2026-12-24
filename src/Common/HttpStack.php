@@ -16,20 +16,11 @@ use Psr\Http\Message\StreamInterface;
 
 class HttpStack implements RequestFactoryInterface, ClientInterface, StreamFactoryInterface
 {
-    /**
-     * @var ClientInterface
-     */
-    protected $client;
+    protected readonly ClientInterface $client;
 
-    /**
-     * @var RequestFactoryInterface
-     */
-    protected $requestFactory;
+    protected readonly RequestFactoryInterface $requestFactory;
 
-    /**
-     * @var StreamFactoryInterface
-     */
-    protected $streamFactory;
+    protected readonly StreamFactoryInterface $streamFactory;
 
     /**
      * HttpStack constructor.

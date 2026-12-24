@@ -12,20 +12,18 @@ use SocialConnect\Provider\AccessTokenInterface;
 use SocialConnect\Provider\Exception\InvalidAccessToken;
 use SocialConnect\OAuth2\AccessToken;
 use SocialConnect\Common\Entity\User;
+use SocialConnect\Common\Exception\Unsupported;
 
 class Vimeo extends \SocialConnect\OAuth2\AbstractProvider
 {
     const NAME = 'vimeo';
 
-    /**
-     * @var User|null
-     */
-    protected $user;
+    protected ?User $user = null;
 
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.vimeo.com/';
     }
@@ -33,7 +31,7 @@ class Vimeo extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://api.vimeo.com/oauth/authorize';
     }
@@ -41,7 +39,7 @@ class Vimeo extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://api.vimeo.com/oauth/access_token';
     }
@@ -49,7 +47,7 @@ class Vimeo extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -57,7 +55,7 @@ class Vimeo extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function parseToken(string $body)
+    public function parseToken(string $body): AccessToken
     {
         if (empty($body)) {
             throw new InvalidAccessToken('Provider response with empty body');
@@ -88,8 +86,12 @@ class Vimeo extends \SocialConnect\OAuth2\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
+        if (!$this->user) {
+            throw new Unsupported('Vimeo returns the user only together with a new access token');
+        }
+
         return $this->user;
     }
 }

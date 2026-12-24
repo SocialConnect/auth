@@ -5,6 +5,7 @@
 
 namespace Test\OpenIDConnect\Provider;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\ResponseInterface;
 use SocialConnect\JWX\JWT;
@@ -52,5 +53,27 @@ class AppleTest extends AbstractProviderTestCase
             ->willReturn($jwtToken);
 
         $this->getProvider($mockedHttpClient)->getIdentity($accessToken);
+    }
+
+    #[DataProvider('emailVerifiedProvider')]
+    public function testExtractIdentityEmailVerified(bool|string $value, bool $expected)
+    {
+        $jwtToken = self::createStub(JWT::class);
+        $jwtToken->method('getPayload')->willReturn(['sub' => 'id', 'email_verified' => $value]);
+
+        $accessToken = self::createStub(\SocialConnect\OpenIDConnect\AccessToken::class);
+        $accessToken->method('getJwt')->willReturn($jwtToken);
+
+        parent::assertSame($expected, $this->getProvider()->extractIdentity($accessToken)->emailVerified);
+    }
+
+    public static function emailVerifiedProvider(): array
+    {
+        return [
+            [true, true],
+            [false, false],
+            ['true', true],
+            ['false', false],
+        ];
     }
 }

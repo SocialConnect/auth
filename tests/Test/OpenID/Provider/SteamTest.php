@@ -6,6 +6,7 @@
 namespace Test\OpenID\Provider;
 
 use Psr\Http\Message\ResponseInterface;
+use SocialConnect\OpenID\Exception\Unauthorized;
 
 class SteamTest extends AbstractProviderTestCase
 {
@@ -52,5 +53,12 @@ class SteamTest extends AbstractProviderTestCase
                 ]
             ])
         );
+    }
+
+    public function testGetAccessTokenByRequestParametersWithNotStringParameter()
+    {
+        $this->expectException(Unauthorized::class);
+
+        $this->getProvider()->getAccessTokenByRequestParameters(['openid_response_nonce' => ['nonce']]);
     }
 }

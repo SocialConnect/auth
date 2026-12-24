@@ -19,7 +19,7 @@ class Trello extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.trello.com/1/';
     }
@@ -27,7 +27,7 @@ class Trello extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return 'https://trello.com/1/OAuthAuthorizeToken';
     }
@@ -35,7 +35,7 @@ class Trello extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return 'https://trello.com/1/OAuthGetRequestToken';
     }
@@ -43,7 +43,7 @@ class Trello extends AbstractProvider
     /**
      * @return string
      */
-    public function getRequestTokenAccessUri()
+    public function getRequestTokenAccessUri(): string
     {
         return 'https://trello.com/1/OAuthGetAccessToken';
     }
@@ -52,7 +52,7 @@ class Trello extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -60,7 +60,7 @@ class Trello extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $this->consumerToken = $accessToken;
 

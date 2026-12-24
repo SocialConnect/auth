@@ -21,7 +21,7 @@ class Session implements SessionInterface
      *
      * @return mixed
      */
-    public function get($key)
+    public function get(string $key): mixed
     {
         if (isset($_SESSION[$key])) {
             return $_SESSION[$key];
@@ -34,7 +34,7 @@ class Session implements SessionInterface
      * @param string $key
      * @param mixed $value
      */
-    public function set($key, $value)
+    public function set(string $key, mixed $value): void
     {
         $_SESSION[$key] = $value;
     }
@@ -42,7 +42,7 @@ class Session implements SessionInterface
     /**
      * @param string $key
      */
-    public function delete($key)
+    public function delete(string $key): void
     {
         if (isset($_SESSION[$key])) {
             unset($_SESSION[$key]);

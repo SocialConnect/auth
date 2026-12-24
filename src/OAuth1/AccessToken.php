@@ -12,25 +12,19 @@ use SocialConnect\Provider\Exception\InvalidAccessToken;
 
 class AccessToken extends \SocialConnect\OAuth1\Token implements AccessTokenInterface
 {
-    /**
-     * @var string|null
-     */
-    protected $userId;
+    protected ?string $userId = null;
 
-    /**
-     * @var string
-     */
-    protected $screenName;
+    protected ?string $screenName = null;
 
     public function __construct(array $token)
     {
-        if (!isset($token['oauth_token'])) {
+        if (!is_string($token['oauth_token'] ?? null)) {
             throw new InvalidAccessToken(
                 'API returned data without oauth_token field'
             );
         }
 
-        if (!isset($token['oauth_token_secret'])) {
+        if (!is_string($token['oauth_token_secret'] ?? null)) {
             throw new InvalidAccessToken(
                 'API returned data without oauth_token_secret field'
             );
@@ -43,14 +37,14 @@ class AccessToken extends \SocialConnect\OAuth1\Token implements AccessTokenInte
         }
 
         if (isset($token['screen_name'])) {
-            $this->screenName = $token['screen_name'];
+            $this->screenName = (string) $token['screen_name'];
         }
     }
 
     /**
      * @param string $userId
      */
-    public function setUserId(string $userId)
+    public function setUserId(string $userId): void
     {
         $this->userId = $userId;
     }
@@ -58,23 +52,23 @@ class AccessToken extends \SocialConnect\OAuth1\Token implements AccessTokenInte
     /**
      * @return string|null
      */
-    public function getUserId()
+    public function getUserId(): ?string
     {
         return $this->userId;
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getScreenName()
+    public function getScreenName(): ?string
     {
         return $this->screenName;
     }
 
     /**
-     * @return string|null
+     * @return string
      */
-    public function getToken()
+    public function getToken(): string
     {
         // It's a key, not a secret
         return $this->key;
@@ -83,7 +77,7 @@ class AccessToken extends \SocialConnect\OAuth1\Token implements AccessTokenInte
     /**
      * @return int|null
      */
-    public function getExpires()
+    public function getExpires(): ?int
     {
         // @todo support
         return null;
@@ -92,7 +86,7 @@ class AccessToken extends \SocialConnect\OAuth1\Token implements AccessTokenInte
     /**
      * {@inheritDoc}
      */
-    public function getEmail()
+    public function getEmail(): ?string
     {
         return null;
     }

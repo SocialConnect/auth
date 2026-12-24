@@ -34,4 +34,17 @@ class ArrayHydratorTest extends AbstractProviderTestCase
         parent::assertEquals($expectedPictureUrl, $user->pictureURL);
         parent::assertEquals($expectedSex, $user->getGender());
     }
+
+    public function testHydrationConvertsScalarsToPropertyTypes()
+    {
+        $hydrator = new ArrayHydrator([
+            'id' => 'id',
+            'verified' => 'emailVerified',
+        ]);
+
+        $user = $hydrator->hydrate(new User(), ['id' => 12345, 'verified' => 1]);
+
+        parent::assertSame('12345', $user->id);
+        parent::assertTrue($user->emailVerified);
+    }
 }

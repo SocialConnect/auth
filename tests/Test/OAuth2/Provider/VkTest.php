@@ -46,7 +46,7 @@ class VkTest extends AbstractProviderTestCase
         );
 
         parent::assertInstanceOf(\SocialConnect\Common\Entity\User::class, $result);
-        parent::assertSame($expectedId, $result->id);
+        parent::assertSame((string) $expectedId, $result->id);
         parent::assertSame($expectedFirstname, $result->firstname);
         parent::assertSame($expectedLastname, $result->lastname);
         parent::assertSame('female', $result->getGender());

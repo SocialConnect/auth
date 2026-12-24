@@ -18,7 +18,7 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getOpenIdUrl()
+    public function getOpenIdUrl(): string
     {
         return 'https://steamcommunity.com/openid/id';
     }
@@ -26,7 +26,7 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return 'https://api.steampowered.com/';
     }
@@ -34,7 +34,7 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -42,7 +42,7 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
     /**
      * {@inheritDoc}
      */
-    protected function parseUserIdFromIdentity($identity): string
+    protected function parseUserIdFromIdentity(string $identity): string
     {
         preg_match(
             '/7[0-9]{15,25}/',
@@ -64,7 +64,7 @@ class Steam extends \SocialConnect\OpenID\AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         $query = [
             'steamids' => $accessToken->getUserId()

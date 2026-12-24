@@ -18,10 +18,7 @@ class AzureAD extends AbstractProvider
     const NAME = 'azure-ad';
     const MS_GRAPH_API = 'https://graph.microsoft.com';
 
-    /**
-     * @var string
-     */
-    private $baseUri;
+    private readonly string $baseUri;
 
     public function __construct(HttpStack $httpStack, SessionInterface $session, array $parameters)
     {
@@ -37,7 +34,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getBaseUri()
+    public function getBaseUri(): string
     {
         return $this->baseUri;
     }
@@ -45,7 +42,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getAuthorizeUri()
+    public function getAuthorizeUri(): string
     {
         return $this->baseUri . 'oauth2/v2.0/authorize';
     }
@@ -53,7 +50,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getRequestTokenUri()
+    public function getRequestTokenUri(): string
     {
         return $this->baseUri . 'oauth2/v2.0/token';
     }
@@ -61,7 +58,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getOpenIdUrl()
+    public function getOpenIdUrl(): string
     {
         return $this->baseUri . 'v2.0/.well-known/openid-configuration';
     }
@@ -69,7 +66,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getName()
+    public function getName(): string
     {
         return self::NAME;
     }
@@ -84,7 +81,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function extractIdentity(AccessTokenInterface $accessToken)
+    public function extractIdentity(AccessTokenInterface $accessToken): User
     {
         if (!$accessToken instanceof AccessToken) {
             throw new InvalidArgumentException(
@@ -108,7 +105,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getIdentity(AccessTokenInterface $accessToken)
+    public function getIdentity(AccessTokenInterface $accessToken): User
     {
         return $this->extractIdentity($accessToken);
     }
@@ -116,7 +113,7 @@ class AzureAD extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    public function getScopeInline()
+    public function getScopeInline(): string
     {
         return implode(' ', $this->scope);
     }

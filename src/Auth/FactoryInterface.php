@@ -7,9 +7,7 @@ declare(strict_types=1);
 
 namespace SocialConnect\Auth;
 
-use SocialConnect\OAuth1\AbstractProvider as OAuth1AbstractProvider;
-use SocialConnect\OAuth2\AbstractProvider as OAuth2AbstractProvider;
-use SocialConnect\Auth\Service;
+use SocialConnect\Provider\AbstractBaseProvider;
 
 interface FactoryInterface
 {
@@ -17,13 +15,13 @@ interface FactoryInterface
      * @param string $id
      * @param array $parameters
      * @param Service $service
-     * @return OAuth1AbstractProvider|OAuth2AbstractProvider
+     * @return AbstractBaseProvider
      */
-    public function factory($id, array $parameters, Service $service);
+    public function factory(string $id, array $parameters, Service $service): AbstractBaseProvider;
 
     /**
      * @param string $id
      * @return boolean
      */
-    public function has($id);
+    public function has(string $id): bool;
 }

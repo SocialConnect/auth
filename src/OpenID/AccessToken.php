@@ -16,18 +16,15 @@ class AccessToken implements AccessTokenInterface
      *
      * @var string
      */
-    protected $identity;
+    protected readonly string $identity;
 
-    /**
-     * @var string|null
-     */
-    protected $uid;
+    protected readonly ?string $uid;
 
     /**
      * @param string $identity
      * @param string|null $uid
      */
-    public function __construct($identity, ?string $uid = null)
+    public function __construct(string $identity, ?string $uid = null)
     {
         $this->identity = $identity;
         $this->uid = $uid;
@@ -36,7 +33,7 @@ class AccessToken implements AccessTokenInterface
     /**
      * {@inheritdoc}
      */
-    public function getToken()
+    public function getToken(): string
     {
         return $this->identity;
     }
@@ -44,7 +41,7 @@ class AccessToken implements AccessTokenInterface
     /**
      * {@inheritdoc}
      */
-    public function getUserId()
+    public function getUserId(): ?string
     {
         return $this->uid;
     }
@@ -52,7 +49,7 @@ class AccessToken implements AccessTokenInterface
     /**
      * @return int|null
      */
-    public function getExpires()
+    public function getExpires(): ?int
     {
         return null;
     }
@@ -60,7 +57,7 @@ class AccessToken implements AccessTokenInterface
     /**
      * {@inheritDoc}
      */
-    public function getEmail()
+    public function getEmail(): ?string
     {
         return null;
     }

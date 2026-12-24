@@ -83,4 +83,23 @@ class AccessTokenTest extends AbstractTestCase
 
         new AccessToken([]);
     }
+
+    public function testConstructWithNumericStringExpires()
+    {
+        $timestamp = time();
+
+        $token = new AccessToken(['access_token' => 'token', 'expires' => (string) $timestamp]);
+        $this->assertSame($timestamp, $token->getExpires());
+
+        $token = new AccessToken(['access_token' => 'token', 'expires_in' => '3600']);
+        $this->assertGreaterThanOrEqual($timestamp + 3600, $token->getExpires());
+    }
+
+    public function testExceptionAccessTokenIsNotString()
+    {
+        $this->expectException(InvalidAccessToken::class);
+        $this->expectExceptionMessage('access_token value must be a string');
+
+        new AccessToken(['access_token' => ['token']]);
+    }
 }

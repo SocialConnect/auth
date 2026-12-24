@@ -13,7 +13,7 @@ class Util
      * @param mixed $input
      * @return array|string
      */
-    public static function urlencodeRFC3986($input)
+    public static function urlencodeRFC3986(mixed $input): array|string
     {
         if (is_int($input)) {
             return (string) $input;
@@ -42,7 +42,7 @@ class Util
      * @param string $string
      * @return string
      */
-    public static function urldecodeRFC3986($string)
+    public static function urldecodeRFC3986(string $string): string
     {
         return urldecode($string);
     }
@@ -51,7 +51,7 @@ class Util
      * @param array $params
      * @return string
      */
-    public static function buildHttpQuery(array $params)
+    public static function buildHttpQuery(array $params): string
     {
         if (!$params) {
             return '';

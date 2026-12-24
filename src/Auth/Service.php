@@ -7,31 +7,20 @@ declare(strict_types=1);
 
 namespace SocialConnect\Auth;
 
+use SocialConnect\Provider\AbstractBaseProvider;
 use SocialConnect\Provider\Exception\InvalidProviderConfiguration;
 use SocialConnect\Common\HttpStack;
 use SocialConnect\Provider\Session\SessionInterface;
 
 class Service
 {
-    /**
-     * @var HttpStack
-     */
-    protected $httpStack;
+    protected readonly HttpStack $httpStack;
 
-    /**
-     * @var FactoryInterface
-     */
-    protected $factory;
+    protected readonly FactoryInterface $factory;
 
-    /**
-     * @var array
-     */
-    protected $config;
+    protected readonly array $config;
 
-    /**
-     * @var SessionInterface
-     */
-    protected $session;
+    protected readonly SessionInterface $session;
 
     /**
      * @param HttpStack $httpStack
@@ -45,7 +34,7 @@ class Service
         $this->session = $session;
         $this->config = $config;
 
-        $this->factory = is_null($factory) ? new CollectionFactory() : $factory;
+        $this->factory = $factory ?? new CollectionFactory();
     }
 
     /**
@@ -53,7 +42,7 @@ class Service
      * @return array
      * @throws InvalidProviderConfiguration
      */
-    public function getProviderConfiguration(string $name)
+    public function getProviderConfiguration(string $name): array
     {
         if (isset($this->config['provider'][$name])) {
             return $this->config['provider'][$name];
@@ -70,7 +59,7 @@ class Service
      * @param string $name
      * @return bool
      */
-    public function has(string $name)
+    public function has(string $name): bool
     {
         return $this->factory->has($name);
     }
@@ -82,7 +71,7 @@ class Service
      * @return \SocialConnect\Provider\AbstractBaseProvider
      * @throws InvalidProviderConfiguration
      */
-    public function getProvider(string $name)
+    public function getProvider(string $name): AbstractBaseProvider
     {
         return $this->factory->factory($name, $this->getProviderConfiguration($name), $this);
     }
@@ -90,7 +79,7 @@ class Service
     /**
      * @return array
      */
-    public function getConfig()
+    public function getConfig(): array
     {
         return $this->config;
     }
@@ -98,7 +87,7 @@ class Service
     /**
      * @return SessionInterface
      */
-    public function getSession()
+    public function getSession(): SessionInterface
     {
         return $this->session;
     }

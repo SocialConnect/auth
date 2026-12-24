@@ -21,7 +21,6 @@ class User extends \stdClass
     const GENDER_MALE = 'male';
     const GENDER_FEMALE = 'female';
     const GENDER_OTHER = 'other';
-    const GENDER_UNKNOWN = 'unknown';
 
     /**
      * Values accepted by setGender()
@@ -30,7 +29,6 @@ class User extends \stdClass
         self::GENDER_MALE,
         self::GENDER_FEMALE,
         self::GENDER_OTHER,
-        self::GENDER_UNKNOWN,
     ];
 
     /**
@@ -69,11 +67,11 @@ class User extends \stdClass
     public $username;
 
     /**
-     * One of the GENDER_-constants
+     * One of the GENDER_-constants or null when the provider did not supply it
      *
-     * @var string
+     * @var string|null
      */
-    protected $gender = self::GENDER_UNKNOWN;
+    protected $gender;
 
     /**
      * @var string|null
@@ -102,14 +100,17 @@ class User extends \stdClass
     }
 
     /**
-     * @return string
+     * @return string|null One of the GENDER_-constants or null when it is not known
      */
-    public function getGender(): string
+    public function getGender(): ?string
     {
         return $this->gender;
     }
 
-    public function setGender(string $gender): void
+    /**
+     * @param string|null $gender One of the GENDER_-constants or null when it is not known
+     */
+    public function setGender(?string $gender): void
     {
         if ($gender === self::SEX_MALE) {
             trigger_error('the constant SEX_MALE is deprecated. use GENDER_MALE instead', E_USER_DEPRECATED);
@@ -121,7 +122,7 @@ class User extends \stdClass
             $gender = self::GENDER_FEMALE;
         }
 
-        if (!in_array($gender, self::VALID_GENDERS, true)) {
+        if ($gender !== null && !in_array($gender, self::VALID_GENDERS, true)) {
             throw new \InvalidArgumentException('Argument $gender is not valid');
         }
 
@@ -131,7 +132,7 @@ class User extends \stdClass
     /**
      * @deprecated use `getGender` instead
      */
-    public function getSex() : string
+    public function getSex() : ?string
     {
         trigger_error('getSex is deprecated. Use getGender instead', E_USER_DEPRECATED);
         return $this->getGender();

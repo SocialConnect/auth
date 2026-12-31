@@ -47,3 +47,4 @@ Library has built in support for the following providers:
 | Yahoo!                          |              |
 | Wordpress                       |              |
 | [Twitter](/providers.html#twitter) | 2            |
+| [AnyOAuth](/providers.html#anyoauth) |              |

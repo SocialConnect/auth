@@ -34,6 +34,7 @@ OAuth2 client implementation for `socialconnect/auth` project.
 | Yahoo!                          |              |
 | Wordpress                       |              |
 | Twitter                         | 2            |
+| AnyOAuth                        |              |
 
 ### License
 

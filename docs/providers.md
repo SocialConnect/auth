@@ -39,6 +39,7 @@ Your service is not in the list? See how to [create a custom provider](/custom-p
 | Yahoo!                          | OAuth2           |              |
 | Wordpress                       | OAuth2           |              |
 | [Twitter](#twitter)             | OAuth2           | 2            |
+| [AnyOAuth](#anyoauth)           | OAuth2           |              |
 | Google                          | OpenIDConnect    |              |
 | Keycloak                        | OpenIDConnect    |              |
 
@@ -72,6 +73,7 @@ Your service is not in the list? See how to [create a custom provider](/custom-p
 | Yahoo!                | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | Wordpress             | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
 | Keycloak              | ?         | ?        | ?        | ?     | ?      | ?      | ?        | ?        | ?          |
+| AnyOAuth              | ?         | ?        | ✅       | ✅    | ?      | ?      | ?        | ✅       | ✅         |
 
 ### Steam
 
@@ -88,6 +90,17 @@ Steam is a video game digital distribution platform developed by Valve Corporati
 | Protocol                  | OAuth2 |
 | Create App                | [https://developer.x.com/en/apps](https://developer.x.com/en/apps) |
 | Documentation             | [https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code](https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code) |
+
+### AnyOAuth
+
+AnyOAuth is an OAuth 2.0 broker for Google, GitHub and passwordless email. It requires PKCE (S256)
+and returns a project-scoped, normalized profile. Set the optional `provider` option to `google`
+(the default), `github` or `email`.
+
+| Site                      | [https://anyoauth.com/](https://anyoauth.com/) |
+| Protocol                  | OAuth2 |
+| Create App                | [https://app.anyoauth.com/](https://app.anyoauth.com/) |
+| Documentation             | [https://anyoauth.com/integrations/](https://anyoauth.com/integrations/) |
 
 ### Facebook
 

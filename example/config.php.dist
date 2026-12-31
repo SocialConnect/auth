@@ -23,6 +23,15 @@ return [
             'applicationId' => '',
             'applicationSecret' => '',
         ],
+        // https://app.anyoauth.com/
+        'anyoauth' => [
+            'applicationId' => '',
+            'applicationSecret' => '',
+            'options' => [
+                // google (default), github or email
+                'provider' => 'google',
+            ],
+        ],
         'google' => [
             'applicationId' => '',
             'applicationSecret' => '',

@@ -15,7 +15,8 @@
         "amazon",
         "github",
         "vk",
-        "gitlab"
+        "gitlab",
+        "anyoauth"
     ],
     "license": "MIT",
     "minimum-stability": "dev",
